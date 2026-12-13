@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <title>J & G's Recepten</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Naar boven">
+        <span class="brand-mark">J<span>&amp;</span>G</span>
+        <span class="brand-name">Recepten</span>
+      </a>
+      <nav class="nav" aria-label="Hoofdnavigatie">
+        <button class="nav-link active" data-view="all">Alle recepten</button>
+        <button class="nav-link" data-view="favorites">Favorieten <span id="favoriteCount">0</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Voor wie graag samen kookt</p>
+        <h1>Onze favoriete recepten.</h1>
+        <p class="intro-text">Van doordeweeks tot feestelijk: zoek, blader en kies wat jullie straks maken.</p>
+      </section>
+
+      <section class="controls" aria-label="Recepten zoeken en filteren">
+        <div class="search-wrap">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+          <input id="search" type="search" placeholder="Zoek op gerecht of categorie..." autocomplete="off" />
+        </div>
+        <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false">
+          Categorieën
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+        </button>
+      </section>
+
+      <div class="category-panel" id="categoryPanel">
+        <button class="category-chip active" data-category="Alle">Alle</button>
+      </div>
+
+      <section class="results-section">
+        <div class="results-heading">
+          <p id="resultCount"></p>
+          <label class="sort-wrap">
+            <span>Sorteer op</span>
+            <select id="sort">
+              <option value="category">Categorie</option>
+              <option value="name">Naam A–Z</option>
+            </select>
+          </label>
+        </div>
+        <div class="recipe-grid" id="recipeGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <p>Geen gerechten gevonden.</p>
+          <button id="clearFilters">Toon alle recepten</button>
+        </div>
+        <nav class="pagination" id="pagination" aria-label="Pagina's"></nav>
+      </section>
+    </main>
+
+    <dialog class="recipe-dialog" id="recipeDialog">
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="Sluiten">×</button>
+      <figure>
+        <img id="dialogImage" alt="" />
+        <figcaption>
+          <p id="dialogCategory"></p>
+          <h2 id="dialogTitle"></h2>
+        </figcaption>
+      </figure>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
