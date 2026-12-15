@@ -145,6 +145,8 @@ function openRecipe(recipe) {
   document.querySelector("#dialogImage").alt = recipe.title;
   document.querySelector("#dialogCategory").textContent = recipe.category;
   document.querySelector("#dialogTitle").textContent = recipe.title;
+  document.querySelector("#dialogDetails").textContent =
+    recipe.details || "Het recept staat in het PDF-document en wordt toegevoegd aan deze kaart.";
   dialog.showModal();
 }
 

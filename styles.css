@@ -344,6 +344,14 @@ main {
 .recipe-dialog figcaption { padding: 24px 30px 28px; }
 .recipe-dialog figcaption p { margin: 0 0 8px; color: var(--rust); text-transform: uppercase; letter-spacing: 0.13em; font-size: 11px; }
 .recipe-dialog figcaption h2 { margin: 0; font-family: "Playfair Display", serif; font-size: 34px; }
+.recipe-details {
+  max-width: 760px;
+  margin-top: 22px;
+  white-space: pre-line;
+  color: #484d43;
+  font-size: 15px;
+  line-height: 1.65;
+}
 .dialog-close {
   position: fixed;
   z-index: 3;
