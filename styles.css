@@ -323,6 +323,91 @@ main {
   padding: 8px 2px;
 }
 
+.back-link {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+  padding: 5px 0;
+  font-size: 13px;
+}
+.back-link-mobile { display: none; }
+
+.recipe-main {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 48px clamp(24px, 5vw, 76px) 90px;
+}
+.recipe-header {
+  max-width: 920px;
+  margin-bottom: 34px;
+}
+.recipe-header .eyebrow { margin-bottom: 12px; }
+.recipe-header h1 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(46px, 6vw, 76px);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.recipe-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 42%) minmax(0, 58%);
+  gap: clamp(36px, 6vw, 76px);
+  align-items: start;
+}
+.recipe-photo {
+  margin: 0;
+  position: sticky;
+  top: 116px;
+}
+.recipe-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: #ddd8c9;
+}
+.recipe-content h2 {
+  margin: 0 0 18px;
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  font-weight: 500;
+}
+.ingredients-section { margin-bottom: 48px; }
+.ingredients-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+.ingredients-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.45;
+}
+.steps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: recipe-step;
+}
+.steps-list li {
+  counter-increment: recipe-step;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.65;
+}
+.steps-list li::before {
+  content: counter(recipe-step, decimal-leading-zero);
+  color: var(--rust);
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
 .recipe-dialog {
   width: min(920px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
@@ -404,4 +489,11 @@ main {
   .recipe-dialog figure { display: block; min-height: 0; }
   .recipe-dialog img { height: auto; max-height: 50vh; }
   .recipe-dialog figcaption { max-height: none; overflow-y: visible; }
+  .recipe-main { padding: 26px 16px 60px; }
+  .back-link { display: none; }
+  .back-link-mobile { display: inline-block; margin-bottom: 28px; }
+  .recipe-header h1 { font-size: 44px; }
+  .recipe-layout { grid-template-columns: 1fr; gap: 34px; }
+  .recipe-photo { position: static; }
+  .recipe-content h2 { font-size: 28px; }
 }

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f1e8" />
+    <title>Recept | J & G's Recepten</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="recipe-page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Terug naar alle recepten">
+        <span class="brand-mark">J<span>&amp;</span>G</span>
+        <span class="brand-name">Recepten</span>
+      </a>
+      <a class="back-link" href="index.html">← Terug naar alle recepten</a>
+    </header>
+
+    <main class="recipe-main">
+      <a class="back-link back-link-mobile" href="index.html">← Alle recepten</a>
+
+      <header class="recipe-header">
+        <p id="recipeCategory" class="eyebrow"></p>
+        <h1 id="recipeTitle"></h1>
+      </header>
+
+      <div class="recipe-layout">
+        <figure class="recipe-photo">
+          <img id="recipeImage" alt="" />
+        </figure>
+
+        <div class="recipe-content">
+          <section class="ingredients-section">
+            <h2>Ingrediënten</h2>
+            <table class="ingredients-table" id="ingredientsTable">
+              <tbody></tbody>
+            </table>
+          </section>
+
+          <section class="steps-section">
+            <h2>Bereiding</h2>
+            <ol class="steps-list" id="stepsList"></ol>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script src="recipe.js"></script>
+  </body>
+</html>

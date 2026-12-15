@@ -141,13 +141,7 @@ function updateFavoriteCount() {
 }
 
 function openRecipe(recipe) {
-  document.querySelector("#dialogImage").src = recipe.image;
-  document.querySelector("#dialogImage").alt = recipe.title;
-  document.querySelector("#dialogCategory").textContent = recipe.category;
-  document.querySelector("#dialogTitle").textContent = recipe.title;
-  document.querySelector("#dialogDetails").textContent =
-    recipe.details || "Het recept staat in het PDF-document en wordt toegevoegd aan deze kaart.";
-  dialog.showModal();
+  window.location.href = `recept.html?id=${encodeURIComponent(recipe.id)}`;
 }
 
 function escapeHtml(value) {
@@ -204,11 +198,6 @@ document.querySelector("#clearFilters").addEventListener("click", () => {
   categoryPanel.querySelectorAll("[data-category]").forEach(chip => chip.classList.toggle("active", chip.dataset.category === "Alle"));
   document.querySelectorAll("[data-view]").forEach(link => link.classList.toggle("active", link.dataset.view === "all"));
   render();
-});
-
-document.querySelector("#dialogClose").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", event => {
-  if (event.target === dialog) dialog.close();
 });
 
 init();
