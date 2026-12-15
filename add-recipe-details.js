@@ -117,6 +117,18 @@ for (const recipe of catalog.recipes) {
 }
 
 const manualIngredients = {
+  "Sajoer Boontjes": [
+    "1 ui",
+    "Stukje gember",
+    "1 teen knoflook",
+    "2 eetlepels ketjap",
+    "1 theelepel Laos",
+    "400 gram sperziebonen",
+    "1 theelepel sambal",
+    "1 theelepel suiker",
+    "1/2 bouillonblok",
+    "200 ml kokosmelk"
+  ],
   "Saté Ayam": [
     "700 gram kipdijfilet",
     "1 ui",
@@ -176,6 +188,15 @@ const manualIngredients = {
 for (const recipe of catalog.recipes) {
   if (manualIngredients[recipe.title]) {
     recipe.ingredients = manualIngredients[recipe.title];
+  }
+  if (recipe.title === "Sajoer Boontjes") {
+    recipe.steps = [
+      "Kook de sperziebonen ongeveer 10 minuten gaar en giet ze daarna af.",
+      "Hak de ui en knoflook fijn. Fruit ze met een beetje zonnebloemolie.",
+      "Voeg de ketjap, Laos, sambal en suiker toe. Meng alles goed.",
+      "Voeg de kokosmelk toe en laat de saus zachtjes koken.",
+      "Voeg de sperziebonen toe en laat ze nog ongeveer 5 minuten meekoken."
+    ];
   }
   if (recipe.title === "Shoarma Kip") {
     recipe.pdfPage = 26;
