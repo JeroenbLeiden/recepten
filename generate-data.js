@@ -4,6 +4,64 @@ const path = require("path");
 const root = path.join(__dirname, "Foto");
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".avif", ".webp", ".heic", ".JPG", ".JPEG", ".PNG", ".WEBP", ".HEIC"]);
 
+const wixSelection = {
+  "Aziatisch": [
+    "Rendang.jpeg", "Sate Ayam.jpeg", "Kip Cashew.jpg", "Sajoer Boon.jpg",
+    "zoete Champ.jpeg", "Kip zoetzuur.jpg", "Zoetzuur.jpg", "Gado GDao.jpg", "nasi1.JPG"
+  ],
+  "Italiaans": [
+    "Canneloni.jpg", "Vogole.WEBP", "Ravioli beef.AVIF", "Ravioli vegg.JPG"
+  ],
+  "Comfort": [
+    "Plaattaart pulled chicken.jpeg", "Saucijs wellington.jpg", "Gyoza.png",
+    "Plaattaart kip.png", "flammkuchen ui bacon.jpg", "Shoarma Kip.JPG",
+    "Tonijnsalade wasabi.jpg", "Flamkuchen  zalm ui .png"
+  ],
+  "Salade": [
+    "Linzen granaat.jpg.webp", "Gegrilde kip ananas salade.png", "Salade Burrata.jpg",
+    "Mango kip salade.png", "Salade kip.png", "Pasta Salade Tonijn.png",
+    "Salade sinaasappel.jpg", "Salade peer manchego.jpg", "Jamie Broccoli.jpg"
+  ],
+  "Vegetarisch": [
+    "Wrap Courgette rasp.png", "Bimi.jpeg", "Paprika burrate.png",
+    "Kaas fondue.JPG", "Quiche van wraps.png"
+  ],
+  "Voorgerechten": [
+    "Watermeloen bolletje burrata-14-26-22.jpg", "Gazpacho.jpg", "Gaspacchio.png"
+  ],
+  "Vlees": [
+    "Ossobuco.png", "Varkenswang_tortilla.jpg", "Gevulde Paprika oven.jpg",
+    "Tortilla taart.png", "Kippen Vleugels.jpg", "Pulled Beef Taco.png",
+    "Kip Massale.jpg", "Chili con carna.jpg", "Tagliata di manza.jpg",
+    "Parelhoen en Biet.jpg", "Wrap kip srirache de juiste.jpg",
+    "Zuurvlees.jpg", "Gevulde Bavette.png", "Piri-Piri-Sla.JPG"
+  ],
+  "Vis": [
+    "zalm-gember-balsamicosaus-500.jpg", "Dorade zoutkort.jpg", "Boerenkool taart.HEIC",
+    "traybake vis.jpg", "Tonijn tartaar avocado.png", "Tong Geroosterde Peper Boter.jpg",
+    "zalm maple sirup.png", "zalm Kappertjes.png"
+  ],
+  "Bijgerechten": [
+    "Gevulde puntPaprika.jpg", "Chimichurri.png"
+  ],
+  "Hollandsche Pot": [
+    "zuurkoolstamppot-rookworst.jpg", "Andijviestamppot-gehaktbal-.jpg"
+  ],
+  "Kerst": [
+    "Champignons Escargot.jpg", "hazerug-frank-fol.jpg", "Oignons-Monegasqueplus.jpg"
+  ],
+  "Nagerechten": [
+    "ijstaart .jpg", "Crumble rood fruit.jpg", "Gegrilde-annanas-van-de-BBQ.jpg",
+    "schuimomelet.jpg", "Lemoncurd - yoghurt.png", "IMG_6264.HEIC",
+    "kaiserscharn.jpg", "rose sorbetijs framboos.png", "Tarte Tatin 1.jpg"
+  ],
+  "Koek & Taart": [
+    "Gevulde Speculaas.jpg", "Amaretti.png", "pasteisde nata.png",
+    "Knieprtjes de juiste.jpg", "Capri Walnoten taart.jpg",
+    "Carrot Cake.jpg", "amandelkoekjes.jpg"
+  ]
+};
+
 function titleFromFilename(filename) {
   return path.basename(filename, path.extname(filename))
     .replace(/[-_]+/g, " ")
@@ -22,25 +80,52 @@ function categoryName(name) {
 
 const recipes = [];
 
-for (const category of fs.readdirSync(root, { withFileTypes: true })) {
-  if (!category.isDirectory()) continue;
-  const categoryPath = path.join(root, category.name);
-  for (const file of fs.readdirSync(categoryPath, { withFileTypes: true })) {
-    if (!file.isFile()) continue;
-    if (!imageExtensions.has(path.extname(file.name))) continue;
-    if (file.name.startsWith(".")) continue;
+for (const [category, filenames] of Object.entries(wixSelection)) {
+  for (const filename of filenames) {
+    const sourceDir = category === "Koek & Taart" || category === "Nagerechten"
+      ? "Toet en koek"
+      : category === "Vis"
+        ? "VIs"
+        : category === "Voorgerechten"
+          ? "Italiaans"
+          : category;
+    const categoryPath = path.join(root, sourceDir);
+    if (!fs.existsSync(categoryPath)) continue;
 
-    let original = path.join(categoryPath, file.name).replace(__dirname + "/", "");
-    if (/\.heic$/i.test(file.name) || /\.avif$/i.test(file.name)) {
-      const converted = path.join("assets", "converted", path.basename(file.name, path.extname(file.name)) + ".jpg");
+    let matchingFile = fs.existsSync(categoryPath)
+      ? fs.readdirSync(categoryPath).find(file => file.toLowerLowerCase?.() === filename.toLowerCase())
+      : null;
+    if (!matchingFile) {
+      for (const dirent of fs.readdirSync(root, { withFileTypes: true })) {
+        if (!dirent.isDirectory()) continue;
+        const candidateDir = path.join(root, dirent.name);
+        matchingFile = fs.readdirSync(candidateDir).find(file =>
+          file.toLowerCase() === filename.toLowerCase()
+        );
+        if (matchingFile) {
+          matchingFile = path.join(candidateDir, matchingFile);
+          break;
+        }
+      }
+    }
+    if (!matchingFile) {
+      console.warn(`Missing Wix recipe photo: ${filename}`);
+      continue;
+    }
+    const absoluteMatch = matchingFile.startsWith("/")
+      ? matchingFile
+      : path.join(categoryPath, matchingFile);
+    let original = absoluteMatch.replace(__dirname + "/", "");
+    if (/\.heic$/i.test(absoluteMatch) || /\.avif$/i.test(absoluteMatch)) {
+      const converted = path.join("assets", "converted", path.basename(absoluteMatch, path.extname(absoluteMatch)) + ".jpg");
       if (fs.existsSync(converted)) original = converted;
     }
     recipes.push({
-      id: `${category.name}-${file.name}`.replace(/[^a-z0-Z0-9]/g, "-").toLowerCase(),
-      title: titleFromFilename(file.name),
-      category: categoryName(category.name),
+      id: `${category}-${matchingFile}`.replace(/[^a-zA-Z0-9]/g, "-").toLowerCase(),
+      title: titleFromFilename(matchingFile),
+      category,
       image: original,
-      source: file.name
+      source: matchingFile
     });
   }
 }
