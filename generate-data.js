@@ -62,6 +62,44 @@ const wixSelection = {
   ]
 };
 
+const wixAsianAssets = {
+  "Rendang.jpeg": {
+    title: "Rendang",
+    url: "https://static.wixstatic.com/media/ed6a0b_1723b9b46a454d78b76f45fc98dbd3c2~mv2.jpeg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/Rendang.jpeg"
+  },
+  "Sate Ayam.jpeg": {
+    title: "Saté Ayam",
+    url: "https://static.wixstatic.com/media/ed6a0b_5c36e08167844ab89de57cb81e189e62~mv2.jpeg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/Sate%20Ayam.jpeg"
+  },
+  "Kip Cashew.jpg": {
+    title: "Kip Cashew",
+    url: "https://static.wixstatic.com/media/ed6a0b_6c09b86843334d6480dd41090dba455f~mv2.jpg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/Kip%20Cashew.jpg"
+  },
+  "Sajoer Boon.jpg": {
+    title: "Sajoer Boontjes",
+    url: "https://static.wixstatic.com/media/ed6a0b_4735a7f863e04dc0a67b9886c52a9eec~mv2.jpg/v1/crop/x_0,y_87,w_798,h_598/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/Sajoer%20Boon_edited.jpg"
+  },
+  "zoete Champ.jpeg": {
+    title: "Zoete Champignons",
+    url: "https://static.wixstatic.com/media/ed6a0b_d10c4f658a5244afa2b1ac64aef692e7~mv2.jpg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/zoete%20Champ_edited.jpg"
+  },
+  "Kip zoetzuur.jpg": {
+    title: "Kip Zoetzure Saus",
+    url: "https://static.wixstatic.com/media/ed6a0b_72c5f72fc5524643997bb47601ce3bf6~mv2.jpg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/Kip%20zoetzuur_edited.jpg"
+  },
+  "Zoetzuur.jpg": {
+    title: "Zoetzuur"
+  },
+  "Gado GDao.jpg": {
+    title: "Gado Gado",
+    url: "https://static.wixstatic.com/media/ed6a0b_94e1fbd152f74e7cb2753cac255bc6f0~mv2.jpg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/Gado%20GDao.jpg"
+  },
+  "nasi1.JPG": {
+    title: "Nasi",
+    url: "https://static.wixstatic.com/media/ed6a0b_81ffc6ec008e483e9ac47e58a42778bf~mv2.jpg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/IMG_1372_edited.jpg"
+  }
+};
+
 function titleFromFilename(filename) {
   return path.basename(filename, path.extname(filename))
     .replace(/[-_]+/g, " ")
@@ -93,7 +131,7 @@ for (const [category, filenames] of Object.entries(wixSelection)) {
     if (!fs.existsSync(categoryPath)) continue;
 
     let matchingFile = fs.existsSync(categoryPath)
-      ? fs.readdirSync(categoryPath).find(file => file.toLowerLowerCase?.() === filename.toLowerCase())
+      ? fs.readdirSync(categoryPath).find(file => file.toLowerCase() === filename.toLowerCase())
       : null;
     if (!matchingFile) {
       for (const dirent of fs.readdirSync(root, { withFileTypes: true })) {
@@ -122,10 +160,11 @@ for (const [category, filenames] of Object.entries(wixSelection)) {
     }
     recipes.push({
       id: `${category}-${matchingFile}`.replace(/[^a-zA-Z0-9]/g, "-").toLowerCase(),
-      title: titleFromFilename(matchingFile),
+      title: wixAsianAssets[matchingFile]?.title || titleFromFilename(matchingFile),
       category,
       image: original,
-      source: matchingFile
+      source: matchingFile,
+      wixUrl: wixAsianAssets[matchingFile]?.url
     });
   }
 }

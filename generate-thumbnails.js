@@ -7,7 +7,11 @@ const thumbnailDir = path.join(__dirname, "assets", "thumbnails");
 fs.mkdirSync(thumbnailDir, { recursive: true });
 
 for (const recipe of catalog.recipes) {
-  const source = path.join(__dirname, recipe.image);
+  let source = path.join(__dirname, recipe.image);
+  if (recipe.wixUrl) {
+    source = `/tmp/${recipe.id}-wix.jpg`;
+    execFileSync("curl", ["-L", "-sSf", recipe.wixUrl, "-o", source], { stdio: "ignore" });
+  }
   if (!fs.existsSync(source)) {
     console.warn(`Missing source image: ${recipe.image}`);
     continue;

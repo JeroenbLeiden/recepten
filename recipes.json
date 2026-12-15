@@ -16,578 +16,586 @@
   ],
   "recipes": [
     {
-      "id": "aziatisch--users-gtj-desktop-recepten-foto-aziatisch-gado-gdao-jpg",
-      "title": "Gado GDao",
+      "id": "aziatisch-gado-gdao-jpg",
+      "title": "Gado Gado",
       "category": "Aziatisch",
-      "image": "assets/thumbnails/aziatisch--users-gtj-desktop-recepten-foto-aziatisch-gado-gdao-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Aziatisch/Gado GDao.jpg"
+      "image": "assets/thumbnails/aziatisch-gado-gdao-jpg.jpg",
+      "source": "Gado GDao.jpg",
+      "wixUrl": "https://static.wixstatic.com/media/ed6a0b_94e1fbd152f74e7cb2753cac255bc6f0~mv2.jpg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/Gado%20GDao.jpg"
     },
     {
-      "id": "aziatisch--users-gtj-desktop-recepten-foto-aziatisch-kip-cashew-jpg",
+      "id": "aziatisch-kip-cashew-jpg",
       "title": "Kip Cashew",
       "category": "Aziatisch",
-      "image": "assets/thumbnails/aziatisch--users-gtj-desktop-recepten-foto-aziatisch-kip-cashew-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Aziatisch/Kip Cashew.jpg"
+      "image": "assets/thumbnails/aziatisch-kip-cashew-jpg.jpg",
+      "source": "Kip Cashew.jpg",
+      "wixUrl": "https://static.wixstatic.com/media/ed6a0b_6c09b86843334d6480dd41090dba455f~mv2.jpg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/Kip%20Cashew.jpg"
     },
     {
-      "id": "aziatisch--users-gtj-desktop-recepten-foto-aziatisch-kip-zoetzuur-jpg",
-      "title": "Kip Zoetzuur",
+      "id": "aziatisch-kip-zoetzuur-jpg",
+      "title": "Kip Zoetzure Saus",
       "category": "Aziatisch",
-      "image": "assets/thumbnails/aziatisch--users-gtj-desktop-recepten-foto-aziatisch-kip-zoetzuur-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Aziatisch/Kip zoetzuur.jpg"
+      "image": "assets/thumbnails/aziatisch-kip-zoetzuur-jpg.jpg",
+      "source": "Kip zoetzuur.jpg",
+      "wixUrl": "https://static.wixstatic.com/media/ed6a0b_72c5f72fc5524643997bb47601ce3bf6~mv2.jpg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/Kip%20zoetzuur_edited.jpg"
     },
     {
-      "id": "aziatisch--users-gtj-desktop-recepten-foto-aziatisch-nasi1-jpg",
-      "title": "Nasi1",
+      "id": "aziatisch-nasi1-jpg",
+      "title": "Nasi",
       "category": "Aziatisch",
-      "image": "assets/thumbnails/aziatisch--users-gtj-desktop-recepten-foto-aziatisch-nasi1-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Aziatisch/nasi1.JPG"
+      "image": "assets/thumbnails/aziatisch-nasi1-jpg.jpg",
+      "source": "nasi1.JPG",
+      "wixUrl": "https://static.wixstatic.com/media/ed6a0b_81ffc6ec008e483e9ac47e58a42778bf~mv2.jpg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/IMG_1372_edited.jpg"
     },
     {
-      "id": "aziatisch--users-gtj-desktop-recepten-foto-aziatisch-rendang-jpeg",
+      "id": "aziatisch-rendang-jpeg",
       "title": "Rendang",
       "category": "Aziatisch",
-      "image": "assets/thumbnails/aziatisch--users-gtj-desktop-recepten-foto-aziatisch-rendang-jpeg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Aziatisch/Rendang.jpeg"
+      "image": "assets/thumbnails/aziatisch-rendang-jpeg.jpg",
+      "source": "Rendang.jpeg",
+      "wixUrl": "https://static.wixstatic.com/media/ed6a0b_1723b9b46a454d78b76f45fc98dbd3c2~mv2.jpeg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/Rendang.jpeg"
     },
     {
-      "id": "aziatisch--users-gtj-desktop-recepten-foto-aziatisch-sajoer-boon-jpg",
-      "title": "Sajoer Boon",
+      "id": "aziatisch-sajoer-boon-jpg",
+      "title": "Sajoer Boontjes",
       "category": "Aziatisch",
-      "image": "assets/thumbnails/aziatisch--users-gtj-desktop-recepten-foto-aziatisch-sajoer-boon-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Aziatisch/Sajoer Boon.jpg"
+      "image": "assets/thumbnails/aziatisch-sajoer-boon-jpg.jpg",
+      "source": "Sajoer Boon.jpg",
+      "wixUrl": "https://static.wixstatic.com/media/ed6a0b_4735a7f863e04dc0a67b9886c52a9eec~mv2.jpg/v1/crop/x_0,y_87,w_798,h_598/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/Sajoer%20Boon_edited.jpg"
     },
     {
-      "id": "aziatisch--users-gtj-desktop-recepten-foto-aziatisch-sate-ayam-jpeg",
-      "title": "Sate Ayam",
+      "id": "aziatisch-sate-ayam-jpeg",
+      "title": "Saté Ayam",
       "category": "Aziatisch",
-      "image": "assets/thumbnails/aziatisch--users-gtj-desktop-recepten-foto-aziatisch-sate-ayam-jpeg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Aziatisch/Sate Ayam.jpeg"
+      "image": "assets/thumbnails/aziatisch-sate-ayam-jpeg.jpg",
+      "source": "Sate Ayam.jpeg",
+      "wixUrl": "https://static.wixstatic.com/media/ed6a0b_5c36e08167844ab89de57cb81e189e62~mv2.jpeg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/Sate%20Ayam.jpeg"
     },
     {
-      "id": "aziatisch--users-gtj-desktop-recepten-foto-aziatisch-zoete-champ-jpeg",
-      "title": "Zoete Champ",
+      "id": "aziatisch-zoete-champ-jpeg",
+      "title": "Zoete Champignons",
       "category": "Aziatisch",
-      "image": "assets/thumbnails/aziatisch--users-gtj-desktop-recepten-foto-aziatisch-zoete-champ-jpeg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Aziatisch/zoete Champ.jpeg"
+      "image": "assets/thumbnails/aziatisch-zoete-champ-jpeg.jpg",
+      "source": "zoete Champ.jpeg",
+      "wixUrl": "https://static.wixstatic.com/media/ed6a0b_d10c4f658a5244afa2b1ac64aef692e7~mv2.jpg/v1/fill/w_1200,h_900,al_c,lg_1,q_85,enc_avif,quality_auto/zoete%20Champ_edited.jpg"
     },
     {
-      "id": "aziatisch--users-gtj-desktop-recepten-foto-aziatisch-zoetzuur-jpg",
+      "id": "aziatisch-zoetzuur-jpg",
       "title": "Zoetzuur",
       "category": "Aziatisch",
-      "image": "assets/thumbnails/aziatisch--users-gtj-desktop-recepten-foto-aziatisch-zoetzuur-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Aziatisch/Zoetzuur.jpg"
+      "image": "assets/thumbnails/aziatisch-zoetzuur-jpg.jpg",
+      "source": "Zoetzuur.jpg"
     },
     {
-      "id": "bijgerechten--users-gtj-desktop-recepten-foto-bijgerechten-chimichurri-png",
+      "id": "bijgerechten-chimichurri-png",
       "title": "Chimichurri",
       "category": "Bijgerechten",
-      "image": "assets/thumbnails/bijgerechten--users-gtj-desktop-recepten-foto-bijgerechten-chimichurri-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Bijgerechten/Chimichurri.png"
+      "image": "assets/thumbnails/bijgerechten-chimichurri-png.jpg",
+      "source": "Chimichurri.png"
     },
     {
-      "id": "bijgerechten--users-gtj-desktop-recepten-foto-bijgerechten-gevulde-puntpaprika-jpg",
+      "id": "bijgerechten-gevulde-puntpaprika-jpg",
       "title": "Gevulde PuntPaprika",
       "category": "Bijgerechten",
-      "image": "assets/thumbnails/bijgerechten--users-gtj-desktop-recepten-foto-bijgerechten-gevulde-puntpaprika-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Bijgerechten/Gevulde puntPaprika.jpg"
+      "image": "assets/thumbnails/bijgerechten-gevulde-puntpaprika-jpg.jpg",
+      "source": "Gevulde puntPaprika.jpg"
     },
     {
-      "id": "comfort--users-gtj-desktop-recepten-foto-comfort-flamkuchen--zalm-ui--png",
+      "id": "comfort-flamkuchen--zalm-ui--png",
       "title": "Flamkuchen Zalm Ui",
       "category": "Comfort",
-      "image": "assets/thumbnails/comfort--users-gtj-desktop-recepten-foto-comfort-flamkuchen--zalm-ui--png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Comfort/Flamkuchen  zalm ui .png"
+      "image": "assets/thumbnails/comfort-flamkuchen--zalm-ui--png.jpg",
+      "source": "Flamkuchen  zalm ui .png"
     },
     {
-      "id": "comfort--users-gtj-desktop-recepten-foto-comfort-flammkuchen-ui-bacon-jpg",
+      "id": "comfort-flammkuchen-ui-bacon-jpg",
       "title": "Flammkuchen Ui Bacon",
       "category": "Comfort",
-      "image": "assets/thumbnails/comfort--users-gtj-desktop-recepten-foto-comfort-flammkuchen-ui-bacon-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Comfort/flammkuchen ui bacon.jpg"
+      "image": "assets/thumbnails/comfort-flammkuchen-ui-bacon-jpg.jpg",
+      "source": "flammkuchen ui bacon.jpg"
     },
     {
-      "id": "comfort--users-gtj-desktop-recepten-foto-comfort-gyoza-png",
+      "id": "comfort-gyoza-png",
       "title": "Gyoza",
       "category": "Comfort",
-      "image": "assets/thumbnails/comfort--users-gtj-desktop-recepten-foto-comfort-gyoza-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Comfort/Gyoza.png"
+      "image": "assets/thumbnails/comfort-gyoza-png.jpg",
+      "source": "Gyoza.png"
     },
     {
-      "id": "comfort--users-gtj-desktop-recepten-foto-comfort-plaattaart-kip-png",
+      "id": "comfort-plaattaart-kip-png",
       "title": "Plaattaart Kip",
       "category": "Comfort",
-      "image": "assets/thumbnails/comfort--users-gtj-desktop-recepten-foto-comfort-plaattaart-kip-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Comfort/Plaattaart kip.png"
+      "image": "assets/thumbnails/comfort-plaattaart-kip-png.jpg",
+      "source": "Plaattaart kip.png"
     },
     {
-      "id": "comfort--users-gtj-desktop-recepten-foto-comfort-plaattaart-pulled-chicken-jpeg",
+      "id": "comfort-plaattaart-pulled-chicken-jpeg",
       "title": "Plaattaart Pulled Chicken",
       "category": "Comfort",
-      "image": "assets/thumbnails/comfort--users-gtj-desktop-recepten-foto-comfort-plaattaart-pulled-chicken-jpeg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Comfort/Plaattaart pulled chicken.jpeg"
+      "image": "assets/thumbnails/comfort-plaattaart-pulled-chicken-jpeg.jpg",
+      "source": "Plaattaart pulled chicken.jpeg"
     },
     {
-      "id": "comfort--users-gtj-desktop-recepten-foto-comfort-saucijs-wellington-jpg",
+      "id": "comfort-saucijs-wellington-jpg",
       "title": "Saucijs Wellington",
       "category": "Comfort",
-      "image": "assets/thumbnails/comfort--users-gtj-desktop-recepten-foto-comfort-saucijs-wellington-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Comfort/Saucijs wellington.jpg"
+      "image": "assets/thumbnails/comfort-saucijs-wellington-jpg.jpg",
+      "source": "Saucijs wellington.jpg"
     },
     {
-      "id": "comfort--users-gtj-desktop-recepten-foto-comfort-shoarma-kip-jpg",
+      "id": "comfort-shoarma-kip-jpg",
       "title": "Shoarma Kip",
       "category": "Comfort",
-      "image": "assets/thumbnails/comfort--users-gtj-desktop-recepten-foto-comfort-shoarma-kip-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Comfort/Shoarma Kip.JPG"
+      "image": "assets/thumbnails/comfort-shoarma-kip-jpg.jpg",
+      "source": "Shoarma Kip.JPG"
     },
     {
-      "id": "comfort--users-gtj-desktop-recepten-foto-comfort-tonijnsalade-wasabi-jpg",
+      "id": "comfort-tonijnsalade-wasabi-jpg",
       "title": "Tonijnsalade Wasabi",
       "category": "Comfort",
-      "image": "assets/thumbnails/comfort--users-gtj-desktop-recepten-foto-comfort-tonijnsalade-wasabi-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Comfort/Tonijnsalade wasabi.jpg"
+      "image": "assets/thumbnails/comfort-tonijnsalade-wasabi-jpg.jpg",
+      "source": "Tonijnsalade wasabi.jpg"
     },
     {
-      "id": "hollandsche-pot--users-gtj-desktop-recepten-foto-hollandsche-pot-andijviestamppot-gehaktbal--jpg",
+      "id": "hollandsche-pot-andijviestamppot-gehaktbal--jpg",
       "title": "Andijviestamppot Gehaktbal",
       "category": "Hollandsche Pot",
-      "image": "assets/thumbnails/hollandsche-pot--users-gtj-desktop-recepten-foto-hollandsche-pot-andijviestamppot-gehaktbal--jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Hollandsche Pot/Andijviestamppot-gehaktbal-.jpg"
+      "image": "assets/thumbnails/hollandsche-pot-andijviestamppot-gehaktbal--jpg.jpg",
+      "source": "Andijviestamppot-gehaktbal-.jpg"
     },
     {
-      "id": "hollandsche-pot--users-gtj-desktop-recepten-foto-hollandsche-pot-zuurkoolstamppot-rookworst-jpg",
+      "id": "hollandsche-pot-zuurkoolstamppot-rookworst-jpg",
       "title": "Zuurkoolstamppot Rookworst",
       "category": "Hollandsche Pot",
-      "image": "assets/thumbnails/hollandsche-pot--users-gtj-desktop-recepten-foto-hollandsche-pot-zuurkoolstamppot-rookworst-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Hollandsche Pot/zuurkoolstamppot-rookworst.jpg"
+      "image": "assets/thumbnails/hollandsche-pot-zuurkoolstamppot-rookworst-jpg.jpg",
+      "source": "zuurkoolstamppot-rookworst.jpg"
     },
     {
-      "id": "italiaans--users-gtj-desktop-recepten-foto-italiaans-canneloni-jpg",
+      "id": "italiaans-canneloni-jpg",
       "title": "Canneloni",
       "category": "Italiaans",
-      "image": "assets/thumbnails/italiaans--users-gtj-desktop-recepten-foto-italiaans-canneloni-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Italiaans/Canneloni.jpg"
+      "image": "assets/thumbnails/italiaans-canneloni-jpg.jpg",
+      "source": "Canneloni.jpg"
     },
     {
-      "id": "italiaans--users-gtj-desktop-recepten-foto-italiaans-ravioli-beef-avif",
+      "id": "italiaans-ravioli-beef-avif",
       "title": "Ravioli Beef",
       "category": "Italiaans",
-      "image": "assets/thumbnails/italiaans--users-gtj-desktop-recepten-foto-italiaans-ravioli-beef-avif.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Italiaans/Ravioli beef.AVIF"
+      "image": "assets/thumbnails/italiaans-ravioli-beef-avif.jpg",
+      "source": "Ravioli beef.AVIF"
     },
     {
-      "id": "italiaans--users-gtj-desktop-recepten-foto-italiaans-ravioli-vegg-jpg",
+      "id": "italiaans-ravioli-vegg-jpg",
       "title": "Ravioli Vegg",
       "category": "Italiaans",
-      "image": "assets/thumbnails/italiaans--users-gtj-desktop-recepten-foto-italiaans-ravioli-vegg-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Italiaans/Ravioli vegg.JPG"
+      "image": "assets/thumbnails/italiaans-ravioli-vegg-jpg.jpg",
+      "source": "Ravioli vegg.JPG"
     },
     {
-      "id": "italiaans--users-gtj-desktop-recepten-foto-italiaans-vogole-webp",
+      "id": "italiaans-vogole-webp",
       "title": "Vogole",
       "category": "Italiaans",
-      "image": "assets/thumbnails/italiaans--users-gtj-desktop-recepten-foto-italiaans-vogole-webp.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Italiaans/Vogole.WEBP"
+      "image": "assets/thumbnails/italiaans-vogole-webp.jpg",
+      "source": "Vogole.WEBP"
     },
     {
-      "id": "kerst--users-gtj-desktop-recepten-foto-kerst-champignons-escargot-jpg",
+      "id": "kerst-champignons-escargot-jpg",
       "title": "Champignons Escargot",
       "category": "Kerst",
-      "image": "assets/thumbnails/kerst--users-gtj-desktop-recepten-foto-kerst-champignons-escargot-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Kerst/Champignons Escargot.jpg"
+      "image": "assets/thumbnails/kerst-champignons-escargot-jpg.jpg",
+      "source": "Champignons Escargot.jpg"
     },
     {
-      "id": "kerst--users-gtj-desktop-recepten-foto-kerst-hazerug-frank-fol-jpg",
+      "id": "kerst-hazerug-frank-fol-jpg",
       "title": "Hazerug Frank Fol",
       "category": "Kerst",
-      "image": "assets/thumbnails/kerst--users-gtj-desktop-recepten-foto-kerst-hazerug-frank-fol-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Kerst/hazerug-frank-fol.jpg"
+      "image": "assets/thumbnails/kerst-hazerug-frank-fol-jpg.jpg",
+      "source": "hazerug-frank-fol.jpg"
     },
     {
-      "id": "kerst--users-gtj-desktop-recepten-foto-kerst-oignons-monegasqueplus-jpg",
+      "id": "kerst-oignons-monegasqueplus-jpg",
       "title": "Oignons Monegasqueplus",
       "category": "Kerst",
-      "image": "assets/thumbnails/kerst--users-gtj-desktop-recepten-foto-kerst-oignons-monegasqueplus-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Kerst/Oignons-Monegasqueplus.jpg"
+      "image": "assets/thumbnails/kerst-oignons-monegasqueplus-jpg.jpg",
+      "source": "Oignons-Monegasqueplus.jpg"
     },
     {
-      "id": "koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-amandelkoekjes-jpg",
+      "id": "koek---taart-amandelkoekjes-jpg",
       "title": "Amandelkoekjes",
       "category": "Koek & Taart",
-      "image": "assets/thumbnails/koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-amandelkoekjes-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/amandelkoekjes.jpg"
+      "image": "assets/thumbnails/koek---taart-amandelkoekjes-jpg.jpg",
+      "source": "amandelkoekjes.jpg"
     },
     {
-      "id": "koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-amaretti-png",
+      "id": "koek---taart-amaretti-png",
       "title": "Amaretti",
       "category": "Koek & Taart",
-      "image": "assets/thumbnails/koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-amaretti-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/Amaretti.png"
+      "image": "assets/thumbnails/koek---taart-amaretti-png.jpg",
+      "source": "Amaretti.png"
     },
     {
-      "id": "koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-capri-walnoten-taart-jpg",
+      "id": "koek---taart-capri-walnoten-taart-jpg",
       "title": "Capri Walnoten Taart",
       "category": "Koek & Taart",
-      "image": "assets/thumbnails/koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-capri-walnoten-taart-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/Capri Walnoten taart.jpg"
+      "image": "assets/thumbnails/koek---taart-capri-walnoten-taart-jpg.jpg",
+      "source": "Capri Walnoten taart.jpg"
     },
     {
-      "id": "koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-carrot-cake-jpg",
+      "id": "koek---taart-carrot-cake-jpg",
       "title": "Carrot Cake",
       "category": "Koek & Taart",
-      "image": "assets/thumbnails/koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-carrot-cake-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/Carrot Cake.jpg"
+      "image": "assets/thumbnails/koek---taart-carrot-cake-jpg.jpg",
+      "source": "Carrot Cake.jpg"
     },
     {
-      "id": "koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-gevulde-speculaas-jpg",
+      "id": "koek---taart-gevulde-speculaas-jpg",
       "title": "Gevulde Speculaas",
       "category": "Koek & Taart",
-      "image": "assets/thumbnails/koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-gevulde-speculaas-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/Gevulde Speculaas.jpg"
+      "image": "assets/thumbnails/koek---taart-gevulde-speculaas-jpg.jpg",
+      "source": "Gevulde Speculaas.jpg"
     },
     {
-      "id": "koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-knieprtjes-de-juiste-jpg",
+      "id": "koek---taart-knieprtjes-de-juiste-jpg",
       "title": "Knieprtjes De Juiste",
       "category": "Koek & Taart",
-      "image": "assets/thumbnails/koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-knieprtjes-de-juiste-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/Knieprtjes de juiste.jpg"
+      "image": "assets/thumbnails/koek---taart-knieprtjes-de-juiste-jpg.jpg",
+      "source": "Knieprtjes de juiste.jpg"
     },
     {
-      "id": "koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-pasteisde-nata-png",
+      "id": "koek---taart-pasteisde-nata-png",
       "title": "Pasteisde Nata",
       "category": "Koek & Taart",
-      "image": "assets/thumbnails/koek---taart--users-gtj-desktop-recepten-foto-toet-en-koek-pasteisde-nata-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/pasteisde nata.png"
+      "image": "assets/thumbnails/koek---taart-pasteisde-nata-png.jpg",
+      "source": "pasteisde nata.png"
     },
     {
-      "id": "nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-crumble-rood-fruit-jpg",
+      "id": "nagerechten-crumble-rood-fruit-jpg",
       "title": "Crumble Rood Fruit",
       "category": "Nagerechten",
-      "image": "assets/thumbnails/nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-crumble-rood-fruit-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/Crumble rood fruit.jpg"
+      "image": "assets/thumbnails/nagerechten-crumble-rood-fruit-jpg.jpg",
+      "source": "Crumble rood fruit.jpg"
     },
     {
-      "id": "nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-gegrilde-annanas-van-de-bbq-jpg",
+      "id": "nagerechten-gegrilde-annanas-van-de-bbq-jpg",
       "title": "Gegrilde Annanas Van De BBQ",
       "category": "Nagerechten",
-      "image": "assets/thumbnails/nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-gegrilde-annanas-van-de-bbq-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/Gegrilde-annanas-van-de-BBQ.jpg"
+      "image": "assets/thumbnails/nagerechten-gegrilde-annanas-van-de-bbq-jpg.jpg",
+      "source": "Gegrilde-annanas-van-de-BBQ.jpg"
     },
     {
-      "id": "nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-ijstaart--jpg",
+      "id": "nagerechten-ijstaart--jpg",
       "title": "Ijstaart",
       "category": "Nagerechten",
-      "image": "assets/thumbnails/nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-ijstaart--jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/ijstaart .jpg"
+      "image": "assets/thumbnails/nagerechten-ijstaart--jpg.jpg",
+      "source": "ijstaart .jpg"
     },
     {
-      "id": "nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-img-6264-heic",
+      "id": "nagerechten-img-6264-heic",
       "title": "IMG 6264",
       "category": "Nagerechten",
-      "image": "assets/thumbnails/nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-img-6264-heic.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/IMG_6264.HEIC"
+      "image": "assets/thumbnails/nagerechten-img-6264-heic.jpg",
+      "source": "IMG_6264.HEIC"
     },
     {
-      "id": "nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-kaiserscharn-jpg",
+      "id": "nagerechten-kaiserscharn-jpg",
       "title": "Kaiserscharn",
       "category": "Nagerechten",
-      "image": "assets/thumbnails/nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-kaiserscharn-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/kaiserscharn.jpg"
+      "image": "assets/thumbnails/nagerechten-kaiserscharn-jpg.jpg",
+      "source": "kaiserscharn.jpg"
     },
     {
-      "id": "nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-lemoncurd---yoghurt-png",
+      "id": "nagerechten-lemoncurd---yoghurt-png",
       "title": "Lemoncurd Yoghurt",
       "category": "Nagerechten",
-      "image": "assets/thumbnails/nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-lemoncurd---yoghurt-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/Lemoncurd - yoghurt.png"
+      "image": "assets/thumbnails/nagerechten-lemoncurd---yoghurt-png.jpg",
+      "source": "Lemoncurd - yoghurt.png"
     },
     {
-      "id": "nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-rose-sorbetijs-framboos-png",
+      "id": "nagerechten-rose-sorbetijs-framboos-png",
       "title": "Rose Sorbetijs Framboos",
       "category": "Nagerechten",
-      "image": "assets/thumbnails/nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-rose-sorbetijs-framboos-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/rose sorbetijs framboos.png"
+      "image": "assets/thumbnails/nagerechten-rose-sorbetijs-framboos-png.jpg",
+      "source": "rose sorbetijs framboos.png"
     },
     {
-      "id": "nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-schuimomelet-jpg",
+      "id": "nagerechten-schuimomelet-jpg",
       "title": "Schuimomelet",
       "category": "Nagerechten",
-      "image": "assets/thumbnails/nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-schuimomelet-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/schuimomelet.jpg"
+      "image": "assets/thumbnails/nagerechten-schuimomelet-jpg.jpg",
+      "source": "schuimomelet.jpg"
     },
     {
-      "id": "nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-tarte-tatin-1-jpg",
+      "id": "nagerechten-tarte-tatin-1-jpg",
       "title": "Tarte Tatin 1",
       "category": "Nagerechten",
-      "image": "assets/thumbnails/nagerechten--users-gtj-desktop-recepten-foto-toet-en-koek-tarte-tatin-1-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Toet en koek/Tarte Tatin 1.jpg"
+      "image": "assets/thumbnails/nagerechten-tarte-tatin-1-jpg.jpg",
+      "source": "Tarte Tatin 1.jpg"
     },
     {
-      "id": "salade--users-gtj-desktop-recepten-foto-salade-gegrilde-kip-ananas-salade-png",
+      "id": "salade-gegrilde-kip-ananas-salade-png",
       "title": "Gegrilde Kip Ananas Salade",
       "category": "Salade",
-      "image": "assets/thumbnails/salade--users-gtj-desktop-recepten-foto-salade-gegrilde-kip-ananas-salade-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Salade/Gegrilde kip ananas salade.png"
+      "image": "assets/thumbnails/salade-gegrilde-kip-ananas-salade-png.jpg",
+      "source": "Gegrilde kip ananas salade.png"
     },
     {
-      "id": "salade--users-gtj-desktop-recepten-foto-salade-jamie-broccoli-jpg",
+      "id": "salade-jamie-broccoli-jpg",
       "title": "Jamie Broccoli",
       "category": "Salade",
-      "image": "assets/thumbnails/salade--users-gtj-desktop-recepten-foto-salade-jamie-broccoli-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Salade/Jamie Broccoli.jpg"
+      "image": "assets/thumbnails/salade-jamie-broccoli-jpg.jpg",
+      "source": "Jamie Broccoli.jpg"
     },
     {
-      "id": "salade--users-gtj-desktop-recepten-foto-salade-linzen-granaat-jpg-webp",
+      "id": "salade-linzen-granaat-jpg-webp",
       "title": "Linzen Granaat.",
       "category": "Salade",
-      "image": "assets/thumbnails/salade--users-gtj-desktop-recepten-foto-salade-linzen-granaat-jpg-webp.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Salade/Linzen granaat.jpg.webp"
+      "image": "assets/thumbnails/salade-linzen-granaat-jpg-webp.jpg",
+      "source": "Linzen granaat.jpg.webp"
     },
     {
-      "id": "salade--users-gtj-desktop-recepten-foto-salade-mango-kip-salade-png",
+      "id": "salade-mango-kip-salade-png",
       "title": "Mango Kip Salade",
       "category": "Salade",
-      "image": "assets/thumbnails/salade--users-gtj-desktop-recepten-foto-salade-mango-kip-salade-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Salade/Mango kip salade.png"
+      "image": "assets/thumbnails/salade-mango-kip-salade-png.jpg",
+      "source": "Mango kip salade.png"
     },
     {
-      "id": "salade--users-gtj-desktop-recepten-foto-salade-pasta-salade-tonijn-png",
+      "id": "salade-pasta-salade-tonijn-png",
       "title": "Pasta Salade Tonijn",
       "category": "Salade",
-      "image": "assets/thumbnails/salade--users-gtj-desktop-recepten-foto-salade-pasta-salade-tonijn-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Salade/Pasta Salade Tonijn.png"
+      "image": "assets/thumbnails/salade-pasta-salade-tonijn-png.jpg",
+      "source": "Pasta Salade Tonijn.png"
     },
     {
-      "id": "salade--users-gtj-desktop-recepten-foto-salade-salade-burrata-jpg",
+      "id": "salade-salade-burrata-jpg",
       "title": "Salade Burrata",
       "category": "Salade",
-      "image": "assets/thumbnails/salade--users-gtj-desktop-recepten-foto-salade-salade-burrata-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Salade/Salade Burrata.jpg"
+      "image": "assets/thumbnails/salade-salade-burrata-jpg.jpg",
+      "source": "Salade Burrata.jpg"
     },
     {
-      "id": "salade--users-gtj-desktop-recepten-foto-salade-salade-kip-png",
+      "id": "salade-salade-kip-png",
       "title": "Salade Kip",
       "category": "Salade",
-      "image": "assets/thumbnails/salade--users-gtj-desktop-recepten-foto-salade-salade-kip-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Salade/Salade kip.png"
+      "image": "assets/thumbnails/salade-salade-kip-png.jpg",
+      "source": "Salade kip.png"
     },
     {
-      "id": "salade--users-gtj-desktop-recepten-foto-salade-salade-peer-manchego-jpg",
+      "id": "salade-salade-peer-manchego-jpg",
       "title": "Salade Peer Manchego",
       "category": "Salade",
-      "image": "assets/thumbnails/salade--users-gtj-desktop-recepten-foto-salade-salade-peer-manchego-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Salade/Salade peer manchego.jpg"
+      "image": "assets/thumbnails/salade-salade-peer-manchego-jpg.jpg",
+      "source": "Salade peer manchego.jpg"
     },
     {
-      "id": "salade--users-gtj-desktop-recepten-foto-salade-salade-sinaasappel-jpg",
+      "id": "salade-salade-sinaasappel-jpg",
       "title": "Salade Sinaasappel",
       "category": "Salade",
-      "image": "assets/thumbnails/salade--users-gtj-desktop-recepten-foto-salade-salade-sinaasappel-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Salade/Salade sinaasappel.jpg"
+      "image": "assets/thumbnails/salade-salade-sinaasappel-jpg.jpg",
+      "source": "Salade sinaasappel.jpg"
     },
     {
-      "id": "vegetarisch--users-gtj-desktop-recepten-foto-vegetarisch-bimi-jpeg",
+      "id": "vegetarisch-bimi-jpeg",
       "title": "Bimi",
       "category": "Vegetarisch",
-      "image": "assets/thumbnails/vegetarisch--users-gtj-desktop-recepten-foto-vegetarisch-bimi-jpeg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vegetarisch/Bimi.jpeg"
+      "image": "assets/thumbnails/vegetarisch-bimi-jpeg.jpg",
+      "source": "Bimi.jpeg"
     },
     {
-      "id": "vegetarisch--users-gtj-desktop-recepten-foto-vegetarisch-kaas-fondue-jpg",
+      "id": "vegetarisch-kaas-fondue-jpg",
       "title": "Kaas Fondue",
       "category": "Vegetarisch",
-      "image": "assets/thumbnails/vegetarisch--users-gtj-desktop-recepten-foto-vegetarisch-kaas-fondue-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vegetarisch/Kaas fondue.JPG"
+      "image": "assets/thumbnails/vegetarisch-kaas-fondue-jpg.jpg",
+      "source": "Kaas fondue.JPG"
     },
     {
-      "id": "vegetarisch--users-gtj-desktop-recepten-foto-vegetarisch-paprika-burrate-png",
+      "id": "vegetarisch-paprika-burrate-png",
       "title": "Paprika Burrate",
       "category": "Vegetarisch",
-      "image": "assets/thumbnails/vegetarisch--users-gtj-desktop-recepten-foto-vegetarisch-paprika-burrate-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vegetarisch/Paprika burrate.png"
+      "image": "assets/thumbnails/vegetarisch-paprika-burrate-png.jpg",
+      "source": "Paprika burrate.png"
     },
     {
-      "id": "vegetarisch--users-gtj-desktop-recepten-foto-vegetarisch-quiche-van-wraps-png",
+      "id": "vegetarisch-quiche-van-wraps-png",
       "title": "Quiche Van Wraps",
       "category": "Vegetarisch",
-      "image": "assets/thumbnails/vegetarisch--users-gtj-desktop-recepten-foto-vegetarisch-quiche-van-wraps-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vegetarisch/Quiche van wraps.png"
+      "image": "assets/thumbnails/vegetarisch-quiche-van-wraps-png.jpg",
+      "source": "Quiche van wraps.png"
     },
     {
-      "id": "vegetarisch--users-gtj-desktop-recepten-foto-vegetarisch-wrap-courgette-rasp-png",
+      "id": "vegetarisch-wrap-courgette-rasp-png",
       "title": "Wrap Courgette Rasp",
       "category": "Vegetarisch",
-      "image": "assets/thumbnails/vegetarisch--users-gtj-desktop-recepten-foto-vegetarisch-wrap-courgette-rasp-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vegetarisch/Wrap Courgette rasp.png"
+      "image": "assets/thumbnails/vegetarisch-wrap-courgette-rasp-png.jpg",
+      "source": "Wrap Courgette rasp.png"
     },
     {
-      "id": "vis--users-gtj-desktop-recepten-foto-vis-boerenkool-taart-heic",
+      "id": "vis-boerenkool-taart-heic",
       "title": "Boerenkool Taart",
       "category": "Vis",
-      "image": "assets/thumbnails/vis--users-gtj-desktop-recepten-foto-vis-boerenkool-taart-heic.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/VIs/Boerenkool taart.HEIC"
+      "image": "assets/thumbnails/vis-boerenkool-taart-heic.jpg",
+      "source": "Boerenkool taart.HEIC"
     },
     {
-      "id": "vis--users-gtj-desktop-recepten-foto-vis-dorade-zoutkort-jpg",
+      "id": "vis-dorade-zoutkort-jpg",
       "title": "Dorade Zoutkort",
       "category": "Vis",
-      "image": "assets/thumbnails/vis--users-gtj-desktop-recepten-foto-vis-dorade-zoutkort-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/VIs/Dorade zoutkort.jpg"
+      "image": "assets/thumbnails/vis-dorade-zoutkort-jpg.jpg",
+      "source": "Dorade zoutkort.jpg"
     },
     {
-      "id": "vis--users-gtj-desktop-recepten-foto-vis-tong-geroosterde-peper-boter-jpg",
+      "id": "vis-tong-geroosterde-peper-boter-jpg",
       "title": "Tong Geroosterde Peper Boter",
       "category": "Vis",
-      "image": "assets/thumbnails/vis--users-gtj-desktop-recepten-foto-vis-tong-geroosterde-peper-boter-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/VIs/Tong Geroosterde Peper Boter.jpg"
+      "image": "assets/thumbnails/vis-tong-geroosterde-peper-boter-jpg.jpg",
+      "source": "Tong Geroosterde Peper Boter.jpg"
     },
     {
-      "id": "vis--users-gtj-desktop-recepten-foto-vis-tonijn-tartaar-avocado-png",
+      "id": "vis-tonijn-tartaar-avocado-png",
       "title": "Tonijn Tartaar Avocado",
       "category": "Vis",
-      "image": "assets/thumbnails/vis--users-gtj-desktop-recepten-foto-vis-tonijn-tartaar-avocado-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/VIs/Tonijn tartaar avocado.png"
+      "image": "assets/thumbnails/vis-tonijn-tartaar-avocado-png.jpg",
+      "source": "Tonijn tartaar avocado.png"
     },
     {
-      "id": "vis--users-gtj-desktop-recepten-foto-vis-traybake-vis-jpg",
+      "id": "vis-traybake-vis-jpg",
       "title": "Traybake Vis",
       "category": "Vis",
-      "image": "assets/thumbnails/vis--users-gtj-desktop-recepten-foto-vis-traybake-vis-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/VIs/traybake vis.jpg"
+      "image": "assets/thumbnails/vis-traybake-vis-jpg.jpg",
+      "source": "traybake vis.jpg"
     },
     {
-      "id": "vis--users-gtj-desktop-recepten-foto-vis-zalm-gember-balsamicosaus-500-jpg",
+      "id": "vis-zalm-gember-balsamicosaus-500-jpg",
       "title": "Zalm Gember Balsamicosaus 500",
       "category": "Vis",
-      "image": "assets/thumbnails/vis--users-gtj-desktop-recepten-foto-vis-zalm-gember-balsamicosaus-500-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/VIs/zalm-gember-balsamicosaus-500.jpg"
+      "image": "assets/thumbnails/vis-zalm-gember-balsamicosaus-500-jpg.jpg",
+      "source": "zalm-gember-balsamicosaus-500.jpg"
     },
     {
-      "id": "vis--users-gtj-desktop-recepten-foto-vis-zalm-kappertjes-png",
+      "id": "vis-zalm-kappertjes-png",
       "title": "Zalm Kappertjes",
       "category": "Vis",
-      "image": "assets/thumbnails/vis--users-gtj-desktop-recepten-foto-vis-zalm-kappertjes-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/VIs/zalm Kappertjes.png"
+      "image": "assets/thumbnails/vis-zalm-kappertjes-png.jpg",
+      "source": "zalm Kappertjes.png"
     },
     {
-      "id": "vis--users-gtj-desktop-recepten-foto-vis-zalm-maple-sirup-png",
+      "id": "vis-zalm-maple-sirup-png",
       "title": "Zalm Maple Sirup",
       "category": "Vis",
-      "image": "assets/thumbnails/vis--users-gtj-desktop-recepten-foto-vis-zalm-maple-sirup-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/VIs/zalm maple sirup.png"
+      "image": "assets/thumbnails/vis-zalm-maple-sirup-png.jpg",
+      "source": "zalm maple sirup.png"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-chili-con-carna-jpg",
+      "id": "vlees-chili-con-carna-jpg",
       "title": "Chili Con Carna",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-chili-con-carna-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Chili con carna.jpg"
+      "image": "assets/thumbnails/vlees-chili-con-carna-jpg.jpg",
+      "source": "Chili con carna.jpg"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-gevulde-bavette-png",
+      "id": "vlees-gevulde-bavette-png",
       "title": "Gevulde Bavette",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-gevulde-bavette-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Gevulde Bavette.png"
+      "image": "assets/thumbnails/vlees-gevulde-bavette-png.jpg",
+      "source": "Gevulde Bavette.png"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-gevulde-paprika-oven-jpg",
+      "id": "vlees-gevulde-paprika-oven-jpg",
       "title": "Gevulde Paprika Oven",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-gevulde-paprika-oven-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Gevulde Paprika oven.jpg"
+      "image": "assets/thumbnails/vlees-gevulde-paprika-oven-jpg.jpg",
+      "source": "Gevulde Paprika oven.jpg"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-kip-massale-jpg",
+      "id": "vlees-kip-massale-jpg",
       "title": "Kip Massale",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-kip-massale-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Kip Massale.jpg"
+      "image": "assets/thumbnails/vlees-kip-massale-jpg.jpg",
+      "source": "Kip Massale.jpg"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-kippen-vleugels-jpg",
+      "id": "vlees-kippen-vleugels-jpg",
       "title": "Kippen Vleugels",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-kippen-vleugels-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Kippen Vleugels.jpg"
+      "image": "assets/thumbnails/vlees-kippen-vleugels-jpg.jpg",
+      "source": "Kippen Vleugels.jpg"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-italiaans-ossobuco-png",
+      "id": "vlees-ossobuco-png",
       "title": "Ossobuco",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-italiaans-ossobuco-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Italiaans/Ossobuco.png"
+      "image": "assets/thumbnails/vlees-ossobuco-png.jpg",
+      "source": "Ossobuco.png"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-parelhoen-en-biet-jpg",
+      "id": "vlees-parelhoen-en-biet-jpg",
       "title": "Parelhoen En Biet",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-parelhoen-en-biet-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Parelhoen en Biet.jpg"
+      "image": "assets/thumbnails/vlees-parelhoen-en-biet-jpg.jpg",
+      "source": "Parelhoen en Biet.jpg"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-piri-piri-sla-jpg",
+      "id": "vlees-piri-piri-sla-jpg",
       "title": "Piri Piri Sla",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-piri-piri-sla-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Piri-Piri-Sla.JPG"
+      "image": "assets/thumbnails/vlees-piri-piri-sla-jpg.jpg",
+      "source": "Piri-Piri-Sla.JPG"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-pulled-beef-taco-png",
+      "id": "vlees-pulled-beef-taco-png",
       "title": "Pulled Beef Taco",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-pulled-beef-taco-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Pulled Beef Taco.png"
+      "image": "assets/thumbnails/vlees-pulled-beef-taco-png.jpg",
+      "source": "Pulled Beef Taco.png"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-tagliata-di-manza-jpg",
+      "id": "vlees-tagliata-di-manza-jpg",
       "title": "Tagliata Di Manza",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-tagliata-di-manza-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Tagliata di manza.jpg"
+      "image": "assets/thumbnails/vlees-tagliata-di-manza-jpg.jpg",
+      "source": "Tagliata di manza.jpg"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-tortilla-taart-png",
+      "id": "vlees-tortilla-taart-png",
       "title": "Tortilla Taart",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-tortilla-taart-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Tortilla taart.png"
+      "image": "assets/thumbnails/vlees-tortilla-taart-png.jpg",
+      "source": "Tortilla taart.png"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-varkenswang-tortilla-jpg",
+      "id": "vlees-varkenswang-tortilla-jpg",
       "title": "Varkenswang Tortilla",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-varkenswang-tortilla-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Varkenswang_tortilla.jpg"
+      "image": "assets/thumbnails/vlees-varkenswang-tortilla-jpg.jpg",
+      "source": "Varkenswang_tortilla.jpg"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-wrap-kip-srirache-de-juiste-jpg",
+      "id": "vlees-wrap-kip-srirache-de-juiste-jpg",
       "title": "Wrap Kip Srirache De Juiste",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-wrap-kip-srirache-de-juiste-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Wrap kip srirache de juiste.jpg"
+      "image": "assets/thumbnails/vlees-wrap-kip-srirache-de-juiste-jpg.jpg",
+      "source": "Wrap kip srirache de juiste.jpg"
     },
     {
-      "id": "vlees--users-gtj-desktop-recepten-foto-vlees-zuurvlees-jpg",
+      "id": "vlees-zuurvlees-jpg",
       "title": "Zuurvlees",
       "category": "Vlees",
-      "image": "assets/thumbnails/vlees--users-gtj-desktop-recepten-foto-vlees-zuurvlees-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Vlees/Zuurvlees.jpg"
+      "image": "assets/thumbnails/vlees-zuurvlees-jpg.jpg",
+      "source": "Zuurvlees.jpg"
     },
     {
-      "id": "voorgerechten--users-gtj-desktop-recepten-foto-italiaans-gaspacchio-png",
+      "id": "voorgerechten-gaspacchio-png",
       "title": "Gaspacchio",
       "category": "Voorgerechten",
-      "image": "assets/thumbnails/voorgerechten--users-gtj-desktop-recepten-foto-italiaans-gaspacchio-png.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Italiaans/Gaspacchio.png"
+      "image": "assets/thumbnails/voorgerechten-gaspacchio-png.jpg",
+      "source": "Gaspacchio.png"
     },
     {
-      "id": "voorgerechten--users-gtj-desktop-recepten-foto-italiaans-gazpacho-jpg",
+      "id": "voorgerechten-gazpacho-jpg",
       "title": "Gazpacho",
       "category": "Voorgerechten",
-      "image": "assets/thumbnails/voorgerechten--users-gtj-desktop-recepten-foto-italiaans-gazpacho-jpg.jpg",
-      "source": "/Users/GTJ/Desktop/Recepten/Foto/Italiaans/Gazpacho.jpg"
+      "image": "assets/thumbnails/voorgerechten-gazpacho-jpg.jpg",
+      "source": "Gazpacho.jpg"
     },
     {
       "id": "voorgerechten--users-gtj-desktop-recepten-foto-vlees-watermeloen-bolletje-burrata-14-26-22-jpg",
