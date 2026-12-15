@@ -217,10 +217,12 @@ main {
   grid-template-columns: repeat(3, 1fr);
   gap: 44px 20px;
   padding-top: 28px;
+  align-items: start;
 }
 
 .recipe-card {
   min-width: 0;
+  width: 100%;
   border: 0;
   background: none;
   color: inherit;
@@ -229,6 +231,11 @@ main {
   position: relative;
 }
 .card-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 0;
+  padding: 0;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #ddd8c9;
