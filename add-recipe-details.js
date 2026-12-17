@@ -117,6 +117,15 @@ for (const recipe of catalog.recipes) {
 }
 
 const manualIngredients = {
+  "Hazenrug": [
+    "4 hazenrugfilets",
+    "Peper en zout",
+    "Koek-/speculaaskruiden",
+    "75 g boter of margarine",
+    "1/2 dl bouillon (van tablet)",
+    "1/2 potje cranberrycompote",
+    "1 bekertje crème fraîche"
+  ],
   "Sajoer Boontjes": [
     "1 ui",
     "Stukje gember",
@@ -188,6 +197,15 @@ const manualIngredients = {
 for (const recipe of catalog.recipes) {
   if (manualIngredients[recipe.title]) {
     recipe.ingredients = manualIngredients[recipe.title];
+  }
+  if (recipe.title === "Hazenrug") {
+    recipe.steps = [
+      "Wrijf de hazenrugfilets in met peper, zout en koekkruiden.",
+      "Verwarm de boter in een pan en bak de filets rondom bruin, ongeveer 8–9 minuten.",
+      "Neem de filets uit de pan en leg ze op een verwarmde schaal (of in een oven op 50 °C).",
+      "Voeg de bouillon en cranberrycompote aan de bakboter toe en breng al roerend aan de kook.",
+      "Voeg de crème fraîche toe, breng opnieuw aan de kook en laat 2 minuten koken. Breng de saus op smaak met peper en zout. Voeg eventueel een scheut rode wijn toe."
+    ];
   }
   if (recipe.title === "Sajoer Boontjes") {
     recipe.steps = [

@@ -177,6 +177,25 @@ const customRecipeData = {
         ]
       }
     ]
+  },
+  "hazerug-frank-fol.jpg": {
+    title: "Hazenrug",
+    ingredients: [
+      "4 hazenrugfilets",
+      "Peper en zout",
+      "Koek-/speculaaskruiden",
+      "75 g boter of margarine",
+      "1/2 dl bouillon (van tablet)",
+      "1/2 potje cranberrycompote",
+      "1 bekertje crème fraîche"
+    ],
+    steps: [
+      "Wrijf de hazenrugfilets in met peper, zout en koekkruiden.",
+      "Verwarm de boter in een pan en bak de filets rondom bruin, ongeveer 8–9 minuten.",
+      "Neem de filets uit de pan en leg ze op een verwarmde schaal (of in een oven op 50 °C).",
+      "Voeg de bouillon en cranberrycompote aan de bakboter toe en breng al roerend aan de kook.",
+      "Voeg de crème fraîche toe, breng opnieuw aan de kook en laat 2 minuten koken. Breng de saus op smaak met peper en zout. Voeg eventueel een scheut rode wijn toe."
+    ]
   }
 };
 
