@@ -197,6 +197,15 @@ const customRecipeData = {
       "Voeg de bouillon en cranberrycompote aan de bakboter toe en breng al roerend aan de kook.",
       "Voeg de crème fraîche toe, breng opnieuw aan de kook en laat 2 minuten koken. Breng de saus op smaak met peper en zout. Voeg eventueel een scheut rode wijn toe."
     ]
+  },
+  "zalm-gember-balsamicosaus-500.jpg": {
+    title: "Zalm Gember Balsamico"
+  },
+  "Watermeloen bolletje burrata-14-26-22.jpg": {
+    title: "Watermeloen Bolletje Burrata"
+  },
+  "Tarte Tatin 1.jpg": {
+    title: "Tarte Tatin"
   }
 };
 
@@ -250,6 +259,7 @@ for (const [category, filenames] of Object.entries(wixSelection)) {
       console.warn(`Missing Wix recipe photo: ${filename}`);
       continue;
     }
+    const sourceFilename = path.basename(matchingFile);
     const absoluteMatch = matchingFile.startsWith("/")
       ? matchingFile
       : path.join(categoryPath, matchingFile);
@@ -260,12 +270,12 @@ for (const [category, filenames] of Object.entries(wixSelection)) {
     }
     recipes.push({
       id: `${category}-${matchingFile}`.replace(/[^a-zA-Z0-9]/g, "-").toLowerCase(),
-      title: customRecipeData[matchingFile]?.title || wixAsianAssets[matchingFile]?.title || titleFromFilename(matchingFile),
+      title: customRecipeData[sourceFilename]?.title || wixAsianAssets[sourceFilename]?.title || titleFromFilename(matchingFile),
       category,
       image: original,
       source: matchingFile,
-      wixUrl: wixAsianAssets[matchingFile]?.url,
-      ...customRecipeData[matchingFile]
+      wixUrl: wixAsianAssets[sourceFilename]?.url,
+      ...customRecipeData[sourceFilename]
     });
   }
 }
