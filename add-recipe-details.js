@@ -117,7 +117,7 @@ for (const recipe of catalog.recipes) {
 }
 
 const manualIngredients = {
-  "Hazenrug": [
+  "Hazenrug met cranberry-roomsaus": [
     "4 hazenrugfilets",
     "Peper en zout",
     "Koek-/speculaaskruiden",
@@ -198,7 +198,7 @@ for (const recipe of catalog.recipes) {
   if (manualIngredients[recipe.title]) {
     recipe.ingredients = manualIngredients[recipe.title];
   }
-  if (recipe.title === "Hazenrug") {
+  if (recipe.title === "Hazenrug met cranberry-roomsaus") {
     recipe.steps = [
       "Wrijf de hazenrugfilets in met peper, zout en koekkruiden.",
       "Verwarm de boter in een pan en bak de filets rondom bruin, ongeveer 8–9 minuten.",
