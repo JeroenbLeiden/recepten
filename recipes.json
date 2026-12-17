@@ -2525,61 +2525,60 @@
     },
     {
       "id": "voorgerechten-gaspacchio-png",
-      "title": "Gaspacchio",
+      "title": "Gazpacho Snelle Variant",
       "category": "Voorgerechten",
       "image": "assets/thumbnails/voorgerechten-gaspacchio-png.jpg",
       "source": "Gaspacchio.png",
-      "pdfPage": 40,
       "ingredients": [
         "75 ml olijfolie",
         "2 tenen knoflook",
-        "500 gr tomaten (van goede kwaliteit)",
-        "3 eetlepels rode wijnazijn",
+        "500 g tomaten (van goede kwaliteit)",
+        "3 eetlepels rodewijnazijn",
         "1 rode ui",
         "1 komkommer",
-        "snuf peper en zout",
+        "Peper en zout",
         "1 sneetje brood",
-        "1 geroosterde paprika (uit pot) ½ rode peper (naar smaak) croutons Verse basilium voor garnering",
-        "1 - Snijd de tomaten en rode ui in grove stukken en doe in een blender.",
-        "2 - Bewaar ¼ van de komkommer en snijd de rest ook in stukken en voeg toe aan de blender.",
-        "3 - Voeg olijfolie, knoflook, rode wijnazijn en rode peper toe.",
-        "4 - Voeg dan de gegrilde paprika en het brood toe en mix nogmaals goed door.",
-        "5- Breng de gazpacho op smaak met peper en zout.",
-        "6 - Te dik → Voeg water toe. Te dun → Voeg brood toe.",
-        "7 - Schenk de gazpacho in glaasjes,minimaal",
-        "1 uur in de koelkast.",
-        "8 - Snijd de overgebleven komkommer in kleine blokjes en garneer samen met de croutons en basilicum over de glaasjes gazpacho."
+        "1 geroosterde paprika (uit pot)",
+        "1/2 rode peper (naar smaak)",
+        "Croutons",
+        "Verse basilicum voor garnering"
       ],
       "steps": [
-        "Snijd de tomaten en rode ui in grove stukken en doe in een blender.",
-        "Bewaar ¼ van de komkommer en snijd de rest ook in stukken en voeg toe aan de blender.",
-        "Voeg olijfolie, knoflook, rode wijnazijn en rode peper toe.",
-        "Voeg dan de gegrilde paprika en het brood toe en mix nogmaals goed door.",
+        "Snijd de tomaten en rode ui in grove stukken en doe ze in een blender.",
+        "Bewaar een kwart van de komkommer. Snijd de rest in stukken en voeg toe aan de blender.",
+        "Voeg olijfolie, knoflook, rodewijnazijn en rode peper toe.",
+        "Voeg de geroosterde paprika en het brood toe en mix opnieuw goed door.",
         "Breng de gazpacho op smaak met peper en zout.",
-        "Te dik → Voeg water toe. Te dun → Voeg brood toe.",
-        "Schenk de gazpacho in glaasjes,minimaal 1 uur in de koelkast.",
-        "Snijd de overgebleven komkommer in kleine blokjes en garneer samen met de croutons en basilicum over de glaasjes gazpacho."
-      ]
+        "Is de gazpacho te dik? Voeg water toe. Is hij te dun? Voeg brood toe.",
+        "Schenk de gazpacho in glaasjes en zet minimaal 1 uur in de koelkast.",
+        "Snijd de overgebleven komkommer in kleine blokjes. Garneer de glaasjes met komkommer, croutons en basilicum."
+      ],
+      "pdfPage": 40
     },
     {
       "id": "voorgerechten-gazpacho-jpg",
-      "title": "Gazpacho",
+      "title": "Gazpacho watermeloen & tomaat",
       "category": "Voorgerechten",
       "image": "assets/thumbnails/voorgerechten-gazpacho-jpg.jpg",
       "source": "Gazpacho.jpg",
-      "pdfPage": 39,
       "ingredients": [
-        "2 trostomaten ½ komkommer",
+        "2 trostomaten",
+        "1/2 komkommer",
         "1 kg watermeloen",
         "1 limoen",
-        "15 Gr verse basilicum",
-        "2 EL extra vierge olijfolie",
-        "6 ijsblokjes"
+        "15 g verse basilicum",
+        "2 eetlepels extra vierge olijfolie",
+        "6 ijsblokjes",
+        "Versgemalen peper en zout (naar smaak)"
       ],
       "steps": [
-        "komkommer in grove stukken. Schil de watermeloen en snijd in grove stukken.",
-        "Pers de limoen uit. Haal de blaadjes van de takjes basilicum en houd er een paar apart. Meng de meloen met de tomaten, het limoensap, basilicum, de olie en ijsblokjes in de blender tot een gladde soep. Breng op smaak met versgemalen peper en zout. Garneer met het achtergehouden basilicum."
-      ]
+        "Snijd de tomaten en de halve komkommer in grove stukken.",
+        "Schil de watermeloen en snijd deze in grove stukken.",
+        "Pers de limoen uit. Haal de blaadjes van de basilicumtakjes en houd er een paar apart.",
+        "Doe de watermeloen, tomaten, limoensap, basilicum, olijfolie en ijsblokjes in de blender. Mix tot een gladde soep.",
+        "Breng op smaak met versgemalen peper en zout. Garneer met de achtergehouden basilicum."
+      ],
+      "pdfPage": 39
     },
     {
       "id": "voorgerechten--users-gtj-desktop-recepten-foto-vlees-watermeloen-bolletje-burrata-14-26-22-jpg",

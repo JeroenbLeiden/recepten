@@ -206,6 +206,53 @@ const customRecipeData = {
   },
   "Tarte Tatin 1.jpg": {
     title: "Tarte Tatin"
+  },
+  "Gaspacchio.png": {
+    title: "Gazpacho Snelle Variant",
+    ingredients: [
+      "75 ml olijfolie",
+      "2 tenen knoflook",
+      "500 g tomaten (van goede kwaliteit)",
+      "3 eetlepels rodewijnazijn",
+      "1 rode ui",
+      "1 komkommer",
+      "Peper en zout",
+      "1 sneetje brood",
+      "1 geroosterde paprika (uit pot)",
+      "1/2 rode peper (naar smaak)",
+      "Croutons",
+      "Verse basilicum voor garnering"
+    ],
+    steps: [
+      "Snijd de tomaten en rode ui in grove stukken en doe ze in een blender.",
+      "Bewaar een kwart van de komkommer. Snijd de rest in stukken en voeg toe aan de blender.",
+      "Voeg olijfolie, knoflook, rodewijnazijn en rode peper toe.",
+      "Voeg de geroosterde paprika en het brood toe en mix opnieuw goed door.",
+      "Breng de gazpacho op smaak met peper en zout.",
+      "Is de gazpacho te dik? Voeg water toe. Is hij te dun? Voeg brood toe.",
+      "Schenk de gazpacho in glaasjes en zet minimaal 1 uur in de koelkast.",
+      "Snijd de overgebleven komkommer in kleine blokjes. Garneer de glaasjes met komkommer, croutons en basilicum."
+    ]
+  },
+  "Gazpacho.jpg": {
+    title: "Gazpacho watermeloen & tomaat",
+    ingredients: [
+      "2 trostomaten",
+      "1/2 komkommer",
+      "1 kg watermeloen",
+      "1 limoen",
+      "15 g verse basilicum",
+      "2 eetlepels extra vierge olijfolie",
+      "6 ijsblokjes",
+      "Versgemalen peper en zout (naar smaak)"
+    ],
+    steps: [
+      "Snijd de tomaten en de halve komkommer in grove stukken.",
+      "Schil de watermeloen en snijd deze in grove stukken.",
+      "Pers de limoen uit. Haal de blaadjes van de basilicumtakjes en houd er een paar apart.",
+      "Doe de watermeloen, tomaten, limoensap, basilicum, olijfolie en ijsblokjes in de blender. Mix tot een gladde soep.",
+      "Breng op smaak met versgemalen peper en zout. Garneer met de achtergehouden basilicum."
+    ]
   }
 };
 
