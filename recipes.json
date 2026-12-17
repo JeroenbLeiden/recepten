@@ -625,6 +625,82 @@
       ]
     },
     {
+      "id": "comfort-taquitos-en-guacamole-jpg",
+      "title": "Taquitos met Guacamole",
+      "category": "Comfort",
+      "image": "assets/thumbnails/comfort-taquitos-en-guacamole-jpg.jpg",
+      "source": "Taquitos en Guacamole.jpg",
+      "ingredientGroups": [
+        {
+          "title": "Taquitos (4 personen)",
+          "ingredients": [
+            "500 g rundergehakt",
+            "1 ui",
+            "2 tenen knoflook",
+            "300 g mais (uit blik)",
+            "2 paprika's",
+            "1 blikje tomatenpuree",
+            "4 hele jalapeño's uit pot",
+            "1 el komijn",
+            "1 el gerookt paprikapoeder",
+            "8 medium tortilla's",
+            "Zure room"
+          ]
+        },
+        {
+          "title": "Guacamole",
+          "ingredients": [
+            "2 avocado's",
+            "1/2 ui",
+            "1 teen knoflook",
+            "1 tomaat",
+            "1 limoen"
+          ]
+        },
+        {
+          "title": "Salsa",
+          "ingredients": [
+            "4 tomaten",
+            "1 witte ui",
+            "1 hand koriander",
+            "Groene peper",
+            "1 limoen"
+          ]
+        }
+      ],
+      "stepGroups": [
+        {
+          "title": "Taquitos",
+          "steps": [
+            "Snijd de paprika's, jalapeño's en ui in kleine blokjes. Snijd de knoflook heel fijn.",
+            "Bak het gehakt aan.",
+            "Voeg de tomatenpuree toe.",
+            "Voeg de paprika, jalapeño en ui toe.",
+            "Voeg de komijn en het gerookte paprikapoeder toe.",
+            "Voeg als laatste de mais toe.",
+            "Laat het mengsel even sudderen.",
+            "Bestrijk een tortilla met een beetje zure room en vul deze met het gehaktmengsel.",
+            "Bak de taquito's rustig in een klein beetje olie tot ze knapperig zijn."
+          ]
+        },
+        {
+          "title": "Guacamole",
+          "steps": [
+            "Prak de avocado met het limoensap en de knoflook.",
+            "Voeg de ui en tomaat toe.",
+            "Breng op smaak met zout en peper."
+          ]
+        },
+        {
+          "title": "Salsa",
+          "steps": [
+            "Hak de tomaten, ui, koriander en groene peper fijn en meng door elkaar.",
+            "Voeg limoensap toe."
+          ]
+        }
+      ]
+    },
+    {
       "id": "comfort-tonijnsalade-wasabi-jpg",
       "title": "Tonijnsalade Wasabi",
       "category": "Comfort",

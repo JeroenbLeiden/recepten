@@ -375,6 +375,14 @@ main {
   font-weight: 500;
 }
 .ingredients-section { margin-bottom: 48px; }
+.recipe-content h3 {
+  margin: 24px 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.recipe-content h2 + div > h3:first-child { margin-top: 0; }
+.ingredients-table + h3 { margin-top: 28px; }
 .ingredients-table {
   width: 100%;
   border-collapse: collapse;

@@ -3,6 +3,11 @@ const path = require("path");
 
 const root = path.join(__dirname, "Foto");
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".avif", ".webp", ".heic", ".JPG", ".JPEG", ".PNG", ".WEBP", ".HEIC"]);
+const previousCatalogPath = path.join(__dirname, "recipes.json");
+const previousCatalog = fs.existsSync(previousCatalogPath)
+  ? JSON.parse(fs.readFileSync(previousCatalogPath, "utf8"))
+  : { recipes: [] };
+const previousRecipes = new Map(previousCatalog.recipes.map(recipe => [recipe.id, recipe]));
 
 const wixSelection = {
   "Aziatisch": [
@@ -15,7 +20,7 @@ const wixSelection = {
   "Comfort": [
     "Plaattaart pulled chicken.jpeg", "Saucijs wellington.jpg", "Gyoza.png",
     "Plaattaart kip.png", "flammkuchen ui bacon.jpg", "Shoarma Kip.JPG",
-    "Tonijnsalade wasabi.jpg", "Flamkuchen  zalm ui .png"
+    "Tonijnsalade wasabi.jpg", "Flamkuchen  zalm ui .png", "Taquitos en Guacamole.jpg"
   ],
   "Salade": [
     "Linzen granaat.jpg.webp", "Gegrilde kip ananas salade.png", "Salade Burrata.jpg",
@@ -100,6 +105,81 @@ const wixAsianAssets = {
   }
 };
 
+const customRecipeData = {
+  "Taquitos en Guacamole.jpg": {
+    title: "Taquitos met Guacamole",
+    ingredientGroups: [
+      {
+        title: "Taquitos (4 personen)",
+        ingredients: [
+          "500 g rundergehakt",
+          "1 ui",
+          "2 tenen knoflook",
+          "300 g mais (uit blik)",
+          "2 paprika's",
+          "1 blikje tomatenpuree",
+          "4 hele jalapeño's uit pot",
+          "1 el komijn",
+          "1 el gerookt paprikapoeder",
+          "8 medium tortilla's",
+          "Zure room"
+        ]
+      },
+      {
+        title: "Guacamole",
+        ingredients: [
+          "2 avocado's",
+          "1/2 ui",
+          "1 teen knoflook",
+          "1 tomaat",
+          "1 limoen"
+        ]
+      },
+      {
+        title: "Salsa",
+        ingredients: [
+          "4 tomaten",
+          "1 witte ui",
+          "1 hand koriander",
+          "Groene peper",
+          "1 limoen"
+        ]
+      }
+    ],
+    stepGroups: [
+      {
+        title: "Taquitos",
+        steps: [
+          "Snijd de paprika's, jalapeño's en ui in kleine blokjes. Snijd de knoflook heel fijn.",
+          "Bak het gehakt aan.",
+          "Voeg de tomatenpuree toe.",
+          "Voeg de paprika, jalapeño en ui toe.",
+          "Voeg de komijn en het gerookte paprikapoeder toe.",
+          "Voeg als laatste de mais toe.",
+          "Laat het mengsel even sudderen.",
+          "Bestrijk een tortilla met een beetje zure room en vul deze met het gehaktmengsel.",
+          "Bak de taquito's rustig in een klein beetje olie tot ze knapperig zijn."
+        ]
+      },
+      {
+        title: "Guacamole",
+        steps: [
+          "Prak de avocado met het limoensap en de knoflook.",
+          "Voeg de ui en tomaat toe.",
+          "Breng op smaak met zout en peper."
+        ]
+      },
+      {
+        title: "Salsa",
+        steps: [
+          "Hak de tomaten, ui, koriander en groene peper fijn en meng door elkaar.",
+          "Voeg limoensap toe."
+        ]
+      }
+    ]
+  }
+};
+
 function titleFromFilename(filename) {
   return path.basename(filename, path.extname(filename))
     .replace(/[-_]+/g, " ")
@@ -160,12 +240,23 @@ for (const [category, filenames] of Object.entries(wixSelection)) {
     }
     recipes.push({
       id: `${category}-${matchingFile}`.replace(/[^a-zA-Z0-9]/g, "-").toLowerCase(),
-      title: wixAsianAssets[matchingFile]?.title || titleFromFilename(matchingFile),
+      title: customRecipeData[matchingFile]?.title || wixAsianAssets[matchingFile]?.title || titleFromFilename(matchingFile),
       category,
       image: original,
       source: matchingFile,
-      wixUrl: wixAsianAssets[matchingFile]?.url
+      wixUrl: wixAsianAssets[matchingFile]?.url,
+      ...customRecipeData[matchingFile]
     });
+  }
+}
+
+for (const recipe of recipes) {
+  const previous = previousRecipes.get(recipe.id);
+  if (!previous) continue;
+  for (const key of ["pdfPage", "ingredients", "steps"]) {
+    if (recipe[key] === undefined && previous[key] !== undefined) {
+      recipe[key] = previous[key];
+    }
   }
 }
 

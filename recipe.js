@@ -18,21 +18,52 @@ async function init() {
   image.src = recipe.image;
   image.alt = recipe.title;
 
-  const ingredientBody = document.querySelector("#ingredientsTable tbody");
-  for (const ingredient of recipe.ingredients?.length ? recipe.ingredients : [recipe.details || "Zie het recept in het oorspronkelijke PDF-document."]) {
-    const row = document.createElement("tr");
-    const cell = document.createElement("td");
-    cell.textContent = ingredient;
-    row.append(cell);
-    ingredientBody.append(row);
+  const ingredientGroups = recipe.ingredientGroups || [{
+    title: "",
+    ingredients: recipe.ingredients?.length
+      ? recipe.ingredients
+      : ["Ingrediënten worden nog toegevoegd."]
+  }];
+  const ingredientsContent = document.querySelector("#ingredientsContent");
+  for (const group of ingredientGroups) {
+    if (group.title) {
+      const heading = document.createElement("h3");
+      heading.textContent = group.title;
+      ingredientsContent.append(heading);
+    }
+    const table = document.createElement("table");
+    table.className = "ingredients-table";
+    const body = document.createElement("tbody");
+    for (const ingredient of group.ingredients) {
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.textContent = ingredient;
+      row.append(cell);
+      body.append(row);
+    }
+    table.append(body);
+    ingredientsContent.append(table);
   }
 
-  const stepsList = document.querySelector("#stepsList");
-  const steps = recipe.steps?.length ? recipe.steps : ["Het recept is beschikbaar in het oorspronkelijke PDF-document."];
-  for (const step of steps) {
-    const item = document.createElement("li");
-    item.textContent = step;
-    stepsList.append(item);
+  const stepGroups = recipe.stepGroups || [{
+    title: "",
+    steps: recipe.steps?.length ? recipe.steps : ["Bereiding wordt nog toegevoegd."]
+  }];
+  const stepsContent = document.querySelector("#stepsContent");
+  for (const group of stepGroups) {
+    if (group.title) {
+      const heading = document.createElement("h3");
+      heading.textContent = group.title;
+      stepsContent.append(heading);
+    }
+    const list = document.createElement("ol");
+    list.className = "steps-list";
+    for (const step of group.steps) {
+      const item = document.createElement("li");
+      item.textContent = step;
+      list.append(item);
+    }
+    stepsContent.append(list);
   }
 }
 
