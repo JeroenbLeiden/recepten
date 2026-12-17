@@ -180,6 +180,7 @@ const customRecipeData = {
   },
   "hazerug-frank-fol.jpg": {
     title: "Hazenrug",
+    wixUrl: "https://static.wixstatic.com/media/ed6a0b_9e46ee1a628643bbad3881c19eb13a27~mv2.jpg/v1/crop/x_0,y_25,w_315,h_233/fill/w_1200,h_900,al_c,lg_1,q_90,enc_avif,quality_auto/hazerug-frank-fol_edited.jpg",
     ingredients: [
       "4 hazenrugfilets",
       "Peper en zout",
