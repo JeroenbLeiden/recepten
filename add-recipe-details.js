@@ -250,6 +250,19 @@ for (const recipe of catalog.recipes) {
   const nextSeparator = lines.findIndex((line, index) => index > start && /^_{5,}$/.test(line.trim()));
   const end = Math.min(nextStart, nextSeparator < 0 ? lines.length : nextSeparator);
   let block = lines.slice(start + 1, end);
+  if (metadata.descriptionStart) {
+    const descriptionStart = block.findIndex(line => metadata.descriptionStart.test(cleanLine(line)));
+    if (descriptionStart >= 0) {
+      const description = block
+        .slice(descriptionStart)
+        .map(cleanLine)
+        .filter(Boolean)
+        .join(" ");
+      recipe.description = /[.!?]$/.test(description) ? description : `${description}.`;
+    } else {
+      delete recipe.description;
+    }
+  }
   const contentEnd = block.findIndex(line => metadata.contentStopBefore?.test(cleanLine(line)));
   if (contentEnd >= 0) block = block.slice(0, contentEnd);
 

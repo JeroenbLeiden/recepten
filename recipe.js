@@ -65,6 +65,12 @@ async function init() {
     }
     stepsContent.append(list);
   }
+
+  if (recipe.description) {
+    const description = document.querySelector("#recipeDescription");
+    description.textContent = recipe.description;
+    description.hidden = false;
+  }
 }
 
 init();

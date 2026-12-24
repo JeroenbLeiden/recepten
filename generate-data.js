@@ -332,7 +332,7 @@ for (const [category, filenames] of Object.entries(wixSelection)) {
 for (const recipe of recipes) {
   const previous = previousRecipes.get(recipe.id);
   if (!previous) continue;
-  for (const key of ["pdfPage", "ingredients", "steps"]) {
+  for (const key of ["pdfPage", "ingredients", "steps", "description"]) {
     if (recipe[key] === undefined && previous[key] !== undefined) {
       recipe[key] = previous[key];
     }

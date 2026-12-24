@@ -92,6 +92,7 @@ module.exports = {
   "Jamie Broccoli.jpg": {
     title: "Jamie’s Broccoli Salade (3 pers)",
     documentTitle: "Jamie’s Broccoli Salade (3 pers)",
+    descriptionStart: /^Dit recept is uit het kookboek/i,
     contentStopBefore: /^Dit recept is uit het kookboek/i
   },
   "Linzen granaat.jpg.webp": { title: "Linzen Salade met Granaatappel", documentTitle: "Linzen Salade met Granaatappel" },
