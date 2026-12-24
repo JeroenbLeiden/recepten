@@ -321,7 +321,7 @@ for (const [category, filenames] of Object.entries(wixSelection)) {
       id: `${category}-${matchingFile}`.replace(/[^a-zA-Z0-9]/g, "-").toLowerCase(),
       title: recipeMetadata[sourceFilename]?.title || customRecipeData[sourceFilename]?.title || wixAsianAssets[sourceFilename]?.title || titleFromFilename(matchingFile),
       category,
-      image: original,
+      image: recipeMetadata[sourceFilename]?.image || original,
       source: sourcePath,
       wixUrl: wixAsianAssets[sourceFilename]?.url,
       ...customRecipeData[sourceFilename]

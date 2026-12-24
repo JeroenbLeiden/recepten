@@ -1,7 +1,11 @@
 module.exports = {
   "Gado GDao.jpg": { title: "Gado Gado", documentTitle: "Gado-Gado" },
   "Kip Cashew.jpg": { title: "Kip Cashew", documentTitle: "Kip Cashew" },
-  "Kip zoetzuur.jpg": { title: "Kip met Zoetzure Saus", documentTitle: "Kip met Zoetzure Saus" },
+  "Kip zoetzuur.jpg": {
+    title: "Kip met Zoetzure Saus",
+    documentTitle: "Kip met Zoetzure Saus",
+    image: "assets/thumbnails/aziatisch-kip-zoetzuur-jpg.jpg"
+  },
   "nasi1.JPG": { title: "Nasi", documentTitle: "Nasi" },
   "Rendang.jpeg": { title: "Rendang", documentTitle: "Rendang", includeBeforeIngredients: true },
   "Sajoer Boon.jpg": { title: "Sajoer Boontjes", documentTitle: "Sajoer Boontjes", includeBeforeIngredients: true },
