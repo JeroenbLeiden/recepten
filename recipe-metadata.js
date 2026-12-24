@@ -89,7 +89,11 @@ module.exports = {
     contentStopBefore: /^Aardbeien Bladerdeeg Taartje\b/i
   },
   "Gegrilde kip ananas salade.png": { title: "Coronation Kip Salade", documentTitle: "Coronation Kip Salade" },
-  "Jamie Broccoli.jpg": { title: "Jamie’s Broccoli Salade", documentTitle: "Jamie’s Broccoli Salade" },
+  "Jamie Broccoli.jpg": {
+    title: "Jamie’s Broccoli Salade (3 pers)",
+    documentTitle: "Jamie’s Broccoli Salade (3 pers)",
+    contentStopBefore: /^Dit recept is uit het kookboek/i
+  },
   "Linzen granaat.jpg.webp": { title: "Linzen Salade met Granaatappel", documentTitle: "Linzen Salade met Granaatappel" },
   "Mango kip salade.png": {
     title: "Salade Mango Gerookte Kip",
