@@ -70,7 +70,7 @@ function isIngredientHeader(line) {
 }
 
 function isPreparationHeader(line) {
-  return /^bereiding\b|^(?:deeg|amandelspijs)\s+bereiden\b|^oven schaal gereed maken\b/i.test(line.trim());
+  return /^(?:bereiding|bereiden)\b|^(?:deeg|amandelspijs)\s+bereiden\b|^oven schaal gereed maken\b|^kip braden\b/i.test(line.trim());
 }
 
 function numberedStep(line) {
@@ -79,7 +79,7 @@ function numberedStep(line) {
 }
 
 function isPreparationSentence(line) {
-  return /^(snijd|snij|bak|voeg|kook|bereid|rijg|verhit|meng|doe|haal|schil|pers|breng|laat|serveer|bestrijk|verwarm|klop|giet|hak|roer|leg|neem|spoel|marineer|schenk|schep|mix|verdeel|rooster|schil|pel|blancheer|stamp|snipper|hussel|zet|draai|verwijder|besprenkel|garneer)\b/i.test(line);
+  return /^(snijd|snij|bak|voeg|kook|bereid|rijg|verhit|meng|doe|haal|schil|pers|breng|laat|serveer|bestrijk|verwarm|klop|giet|hak|roer|leg|neem|spoel|marineer|schenk|schep|mix|verdeel|rooster|schil|pel|blancheer|stamp|snipper|hussel|zet|draai|verwijder|besprenkel|garneer|de truc is)\b/i.test(line);
 }
 
 function cleanLine(line) {
@@ -116,6 +116,7 @@ function parseIngredients(block, metadata) {
     if (!line || /^_{5,}$/.test(line)) continue;
     if (metadata.ingredientStopBefore?.test(line)) break;
     if (metadata.methodStartBefore?.test(line)) break;
+    if (/^benodigdheden\b/i.test(line)) break;
     if (isPreparationHeader(line)) break;
     if (isIngredientHeader(line)) {
       collecting = true;
@@ -153,6 +154,11 @@ function parseSteps(block, metadata) {
       if (metadata.preparationStopBefore?.test(line)) break;
       flush();
       preparing = true;
+      numberedSection = false;
+      continue;
+    }
+    if (/^benodigdheden\b/i.test(line)) {
+      flush();
       numberedSection = false;
       continue;
     }

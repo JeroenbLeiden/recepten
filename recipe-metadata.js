@@ -17,9 +17,17 @@ module.exports = {
   "Flamkuchen  zalm ui .png": { title: "Flammkuchen met Zalm, Rode Ui en Rucola", documentTitle: "Flammkuchen Zalm, rode Ui en Rucola" },
   "flammkuchen ui bacon.jpg": {
     title: "Flammkuchen Bacon, Ui en Kaas",
-    documentTitle: "Flammkuchen (Bacon, Ui, Kaas) & (Ui, Champignons, Ham)",
+    documentTitle: "Flammkuchen 2x (Bacon, Ui, Kaas & Ui, Champignons, Ham)",
     ingredientStopBefore: /^Ingrediënten Ui, Champignons/i,
-    preparationStopBefore: /^Bereiding Flammkuchen Ui, Champignons/i
+    preparationStopBefore: /^Bereiding Flammkuchen Ui, Champignons/i,
+    stepOverrides: [
+      "Snijd dunne halve ringetjes van 1 rode ui en 1 grote ui.",
+      "Snijd de bacon of het spek in kleine reepjes.",
+      "Hussel ui en bacon met peper en zout door elkaar.",
+      "Verdeel het mengsel over één lap deeg en rasp daar de Goudse kaas over.",
+      "Hak de peterselie grof en strooi dit over het deeg.",
+      "Bak beide flammkuchen met topping 15 minuten in de oven op 200 graden."
+    ]
   },
   "Gyoza.png": { title: "Gyoza met kipgehakt", documentTitle: "Gyoza met kip gehakt" },
   "Plaattaart kip.png": { title: "Plaattaart met Spinazie en Gerookte Kip", documentTitle: "Plaattaart met spinazie en gerookte kip" },
@@ -58,7 +66,8 @@ module.exports = {
   "Gevulde Speculaas.jpg": {
     title: "Gevulde Speculaas",
     documentTitle: "Gevulde Speculaas",
-    includeBeforeIngredients: true
+    includeBeforeIngredients: true,
+    allowUnmarkedHeading: true
   },
   "Knieprtjes de juiste.jpg": { title: "Kniepertjes", documentTitle: "Kniepertjes" },
   "pasteisde nata.png": { title: "Pasteis de Nata", documentTitle: "Pasteis de Nata" },
