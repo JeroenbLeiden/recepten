@@ -1,276 +1,264 @@
 const fs = require("fs");
+const path = require("path");
 const { execFileSync } = require("child_process");
+const recipeMetadata = require("./recipe-metadata");
 
-const catalog = JSON.parse(fs.readFileSync("recipes.json", "utf8"));
-const pdfPath = "/Users/GTJ/Downloads/Recepten Go & Jeroen.pdf";
-const script = "/tmp/recipe-pages.py";
-
-fs.writeFileSync(script, `from pypdf import PdfReader
-import json, sys
-reader = PdfReader(sys.argv[1])
-pages = [(i + 1, page.extract_text() or "") for i, page in enumerate(reader.pages)]
-print(json.dumps(pages))
-`);
-
-const pages = JSON.parse(execFileSync("python3", [script, pdfPath], {
+const catalogPath = path.join(__dirname, "recipes.json");
+const documentUrl = "https://docs.google.com/document/d/1wvn_eNOH8-jtJzVVwNIx4iF8Ye9nlZLXXlkCtkgCgqw/export?format=txt";
+const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+const documentText = execFileSync("curl", ["-fsSL", documentUrl], {
   encoding: "utf8",
-  maxBuffer: 20 * 1024 * 1024
-}));
-const pageMap = new Map(pages);
+  maxBuffer: 5 * 1024 * 1024
+});
+const lines = documentText.replace(/\r/g, "").split("\n");
 
-function clean(text) {
+function normalize(text) {
   return text
-    .replace(/Terug\s+naar\s+Inhoudsopgave/gi, " ")
-    .replace(/\n+/g, " ")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u200b\ufeff]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function findRecipeStart(documentTitle, source) {
+  const expected = normalize(documentTitle);
+  const candidates = [];
+
+  for (let index = 0; index < lines.length; index++) {
+    const candidate = normalize(lines[index]);
+    if (candidate !== expected && !candidate.startsWith(`${expected} `)) continue;
+
+    let nearestSection = Infinity;
+    for (let offset = 1; offset <= 35 && index + offset < lines.length; offset++) {
+      if (/^(ingrediënten|ingredienten|bereiding|boemboe)\b/i.test(lines[index + offset].trim())) {
+        nearestSection = offset;
+        break;
+      }
+    }
+    const previousNonempty = lines.slice(0, index).reverse().find(line => line.trim());
+    const followsSeparator = Boolean(previousNonempty && /^_{5,}$/.test(previousNonempty.trim()));
+    if (!Number.isFinite(nearestSection)) {
+      if (recipeMetadata[source]?.allowUnmarkedHeading && followsSeparator) {
+        candidates.push({ index, score: 1 });
+      }
+      continue;
+    }
+
+    const startsBoemboe = lines.slice(index + 1, index + 5).some(line => /^boemboe\b/i.test(line.trim()));
+    const score = 40 - nearestSection + (followsSeparator ? 12 : 0) + (startsBoemboe ? 25 : 0);
+    candidates.push({ index, score });
+  }
+
+  if (source === "Rendang.jpeg") {
+    const boemboeStart = candidates.find(candidate =>
+      lines.slice(candidate.index + 1, candidate.index + 5).some(line => /^boemboe\b/i.test(line.trim()))
+    );
+    if (boemboeStart) return boemboeStart.index;
+  }
+
+  candidates.sort((a, b) => b.score - a.score || b.index - a.index);
+  return candidates[0]?.index ?? -1;
+}
+
+function isIngredientHeader(line) {
+  const text = line.trim();
+  return (/^ingrediënten\b|^ingredienten\b/i.test(text))
+    && !/\b(mengen|mengt|rusten|afkoelen|laten|bakken|roeren)\b/i.test(text);
+}
+
+function isPreparationHeader(line) {
+  return /^bereiding\b|^(?:deeg|amandelspijs)\s+bereiden\b|^oven schaal gereed maken\b/i.test(line.trim());
+}
+
+function numberedStep(line) {
+  return line.match(/^\d+\s*(?:[-–]\s+|\.\s+)(.+)$/)
+    || line.match(/^\d+\s+(?=(?:kook|breng|snijd|snij|verhit|doe|voeg|meng|bereid|leg|neem)\b)(.+)$/i);
+}
+
+function isPreparationSentence(line) {
+  return /^(snijd|snij|bak|voeg|kook|bereid|rijg|verhit|meng|doe|haal|schil|pers|breng|laat|serveer|bestrijk|verwarm|klop|giet|hak|roer|leg|neem|spoel|marineer|schenk|schep|mix|verdeel|rooster|schil|pel|blancheer|stamp|snipper|hussel|zet|draai|verwijder|besprenkel|garneer)\b/i.test(line);
+}
+
+function cleanLine(line) {
+  return line
+    .replace(/[\u200b\ufeff]/g, "")
+    .replace(/^[\t•·-]+\s*/, "")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-function ingredientRows(text) {
-  const ingredientIndex = text.search(/Ingredi[eë]nten/i);
-  const preparationIndex = text.search(/Bereid(?:ing|en)\b|Boemboe\b/i);
-  if (ingredientIndex < 0) return [];
-
-  let segment = text.slice(ingredientIndex);
-  if (preparationIndex >= 0 && preparationIndex > ingredientIndex) {
-    segment = text.slice(ingredientIndex, preparationIndex);
-  }
-
-  segment = clean(segment)
-    .replace(/^Ingredi[eë]nten\s*/i, "")
-    .replace(/\bIngredi[eë]nten\b/gi, "");
-
-  const quantityStart = /(?<!\w)(?:(?:\d+(?:[,.]\d+)?(?:\/\d+)?(?:-\d+)?)\s*(?:(?:gr|gram|g|ml|dl|dcl|l|tl|el|theelepel|theelepels|eetlepel|eetlepels|ui|uien|st\.?|stuk(?:ken)?|eieren?|tientje|teentjes?|tenen|tak(?:ken)?|bla(?:ad)?jes|blikken?|pakken?|zakken?|eetlepels?)\b)?|(?:halve|hal|handje|snufje|snuf|zakje|pakje|potje|beetje|kroepoek|bottle|rol)\b)/gi;
-
-  const starts = [];
-  let match;
-  while ((match = quantityStart.exec(segment)) !== null) starts.push(match.index);
-
-  const rows = [];
-  for (let i = 0; i < starts.length; i++) {
-    let row = segment.slice(starts[i], starts[i + 1] || segment.length).trim();
-    row = row.replace(/^[-–]\s*/, "").replace(/\s{2,}/g, " ").replace(/[;]+$/, "").trim();
-    if (row.length > 2 && row.length < 220) rows.push(row);
-  }
-
-  if (rows.length === 0) {
-    const fallbackPrep = text.search(/Bereid(?:ing|en)\b|Boemboe\b|Marineren\b|Braden\b|Kippedijen\b/i);
-    const fallbackSegment = fallbackPrep > 0 ? text.slice(0, fallbackPrep) : text;
-    const fallbackStarts = [];
-    quantityStart.lastIndex = 0;
-    let fallbackMatch;
-    while ((fallbackMatch = quantityStart.exec(fallbackSegment)) !== null) {
-      fallbackStarts.push(fallbackMatch.index);
-    }
-    for (let i = 0; i < fallbackStarts.length; i++) {
-      let row = fallbackSegment.slice(fallbackStarts[i], fallbackStarts[i + 1] || fallbackSegment.length).trim();
-      row = row.replace(/^[-–]\s*/, "").replace(/\s{2,}/g, " ").replace(/[;]+$/, "").trim();
-      if (row.length > 2 && row.length < 220) rows.push(row);
-    }
-  }
-
-  return [...new Set(rows)];
+function cleanStep(text) {
+  return text
+    .replace(/^Ingrediënten voor het deeg door elkaar mengen tot een deeg\./i, "Meng de ingrediënten voor het deeg tot een deeg.")
+    .replace(/\bIngepakt minstens 30 minuten laten rusten/i, "Verpak het en laat minstens 30 minuten rusten")
+    .replace(/kruidengoed/gi, "kruiden")
+    .trim();
 }
 
-function numberedSteps(text) {
-  const preparationIndex = text.search(/Bereid(?:ing|en)\b|Kippedijen\b|Boemboe\b|Marineren\b|Braden\b/i);
-  let segment = clean(preparationIndex >= 0 ? text.slice(preparationIndex) : text)
-    .replace(/^Bereid(?:ing|en)\b(?:\s+(?:de|het|een|zoetzure|kip|rijst|saus))?/i, "")
-    .replace(/^[^A-Za-zÀ-ÿ]+/, "");
+function parseIngredients(block, metadata) {
+  const hasIngredientHeader = block.some(isIngredientHeader);
+  let collecting = metadata.includeBeforeIngredients || !hasIngredientHeader;
+  const ignoredLabels = new Set([
+    normalize(metadata.documentTitle),
+    normalize(metadata.title),
+    "boemboe",
+    "rendang",
+    "deeg",
+    "amandelspijs"
+  ]);
+  const ingredients = [];
 
-  const marker = /(?:^|\s)(\d+)\s*(?:[-–]|[.])\s+/g;
-  const positions = [];
-  let match;
-  while ((match = marker.exec(segment)) !== null) positions.push({ index: match.index, number: match[1] });
-
-  if (positions.length >= 2) {
-    const steps = [];
-    for (let i = 0; i < positions.length; i++) {
-      let step = segment.slice(
-        positions[i].index,
-        positions[i + 1]?.index || segment.length
-      ).replace(/^\s*\d+\s*[-–.]?\s*/, "").trim();
-      if (step.length > 3) steps.push(step);
+  for (const rawLine of block) {
+    const line = cleanLine(rawLine);
+    if (!line || /^_{5,}$/.test(line)) continue;
+    if (metadata.ingredientStopBefore?.test(line)) break;
+    if (metadata.methodStartBefore?.test(line)) break;
+    if (isPreparationHeader(line)) break;
+    if (isIngredientHeader(line)) {
+      collecting = true;
+      continue;
     }
-    return steps;
+    if (/^recept nog niet helder\b/i.test(line)) continue;
+    if (numberedStep(line) || isPreparationSentence(line)) break;
+    if (!collecting || ignoredLabels.has(normalize(line))) continue;
+    ingredients.push(line);
   }
 
-  return segment
-    .split(/(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Þ])/)
-    .map(step => step.replace(/^[^A-Za-zÀ-ÿ]+/, "").replace(/\s+/g, " ").trim())
-    .filter(step => step.length > 12 && !/^\d+[,.]?$/.test(step))
-    .slice(0, 12);
+  return [...new Set(ingredients)];
 }
+
+function parseSteps(block, metadata) {
+  const steps = [];
+  let preparing = false;
+  let numberedSection = false;
+  let currentStep = "";
+
+  const flush = () => {
+    if (currentStep) steps.push(cleanStep(currentStep));
+    currentStep = "";
+  };
+
+  for (const rawLine of block) {
+    const line = cleanLine(rawLine);
+    if (!line || /^_{5,}$/.test(line)) continue;
+    if (metadata.preparationStopBefore?.test(line)) {
+      flush();
+      break;
+    }
+
+    if (isPreparationHeader(line)) {
+      if (metadata.preparationStopBefore?.test(line)) break;
+      flush();
+      preparing = true;
+      numberedSection = false;
+      continue;
+    }
+    if (isIngredientHeader(line)) continue;
+
+    if (/^(opmaken|oven|bereiden traybake)\b/i.test(line)) {
+      flush();
+      numberedSection = false;
+      continue;
+    }
+    if (/^(opties|op de bbq klaar maken|andere fruitsoorten|serveren)$/i.test(line)) {
+      flush();
+      numberedSection = false;
+      continue;
+    }
+    if (/^tip(?:\s+\d+)?\b/i.test(line)) {
+      flush();
+      steps.push(line);
+      numberedSection = false;
+      continue;
+    }
+
+    const numbered = numberedStep(line);
+    if (!preparing && metadata.methodStartBefore?.test(line)) preparing = true;
+    if (!preparing && numbered && (numbered[1].length > 24 || isPreparationSentence(numbered[1]))) {
+      preparing = true;
+    }
+    if (!preparing && isPreparationSentence(line)) preparing = true;
+    if (!preparing) continue;
+
+    if (numbered) {
+      flush();
+      currentStep = cleanStep(numbered[1]);
+      numberedSection = true;
+    } else if (numberedSection && currentStep) {
+      currentStep = cleanStep(`${currentStep} ${line}`);
+    } else {
+      steps.push(cleanStep(line));
+    }
+  }
+
+  flush();
+  return steps;
+}
+
+const starts = new Map();
+const missingStarts = [];
+for (const recipe of catalog.recipes) {
+  const source = path.basename(recipe.source);
+  const metadata = recipeMetadata[source];
+  if (!metadata?.documentTitle) continue;
+
+  const index = findRecipeStart(metadata.documentTitle, source);
+  if (index >= 0) starts.set(source, index);
+  else missingStarts.push(recipe.title);
+}
+
+const sortedStarts = [...starts.entries()].sort((a, b) => a[1] - b[1]);
+let updated = 0;
+const missingSections = [];
+const emptyIngredients = [];
 
 for (const recipe of catalog.recipes) {
-  if (!recipe.pdfPage) continue;
-
-  let text = pageMap.get(recipe.pdfPage) || "";
-  if ([9, 61].includes(recipe.pdfPage)) {
-    text += " " + (pageMap.get(recipe.pdfPage + 1) || "");
+  const source = path.basename(recipe.source);
+  const metadata = recipeMetadata[source];
+  if (!metadata) continue;
+  if (metadata.title) recipe.title = metadata.title;
+  if (!metadata.documentTitle) {
+    recipe.ingredients = (recipe.ingredients || []).filter(line => !numberedStep(cleanLine(line)));
+    continue;
   }
 
-  recipe.ingredients = ingredientRows(clean(text));
-  recipe.steps = numberedSteps(clean(text));
-  recipe.details = undefined;
-  recipe.pdfPage = recipe.pdfPage;
+  const start = starts.get(source);
+  if (start === undefined) {
+    if (source === "Oignons-Monegasqueplus.jpg") {
+      recipe.ingredients = [];
+      recipe.steps = [];
+      delete recipe.ingredientGroups;
+      delete recipe.stepGroups;
+      delete recipe.details;
+      updated++;
+      continue;
+    }
+    missingSections.push(recipe.title);
+    continue;
+  }
+
+  const nextStart = sortedStarts.find(([, index]) => index > start)?.[1] ?? lines.length;
+  const nextSeparator = lines.findIndex((line, index) => index > start && /^_{5,}$/.test(line.trim()));
+  const end = Math.min(nextStart, nextSeparator < 0 ? lines.length : nextSeparator);
+  let block = lines.slice(start + 1, end);
+  const contentEnd = block.findIndex(line => metadata.contentStopBefore?.test(cleanLine(line)));
+  if (contentEnd >= 0) block = block.slice(0, contentEnd);
+
+  recipe.ingredients = parseIngredients(block, metadata);
+  recipe.ingredients.push(...(metadata.extraIngredients || []));
+  recipe.steps = metadata.stepOverrides || parseSteps(block, metadata);
+  delete recipe.ingredientGroups;
+  delete recipe.stepGroups;
+  delete recipe.details;
+  updated++;
+  if (!recipe.ingredients.length) emptyIngredients.push(recipe.title);
 }
 
-const manualIngredients = {
-  "Hazenrug met cranberry-roomsaus": [
-    "4 hazenrugfilets",
-    "Peper en zout",
-    "Koek-/speculaaskruiden",
-    "75 g boter of margarine",
-    "1/2 dl bouillon (van tablet)",
-    "1/2 potje cranberrycompote",
-    "1 bekertje crème fraîche"
-  ],
-  "Sajoer Boontjes": [
-    "1 ui",
-    "Stukje gember",
-    "1 teen knoflook",
-    "2 eetlepels ketjap",
-    "1 theelepel Laos",
-    "400 gram sperziebonen",
-    "1 theelepel sambal",
-    "1 theelepel suiker",
-    "1/2 bouillonblok",
-    "200 ml kokosmelk"
-  ],
-  "Saté Ayam": [
-    "700 gram kipdijfilet",
-    "1 ui",
-    "2 tenen knoflook",
-    "1 theelepel ketoembar",
-    "1 theelepel djahé",
-    "1 theelepel laospoeder",
-    "1 theelepel djintan",
-    "1 theelepel gula djawa",
-    "2 theelepels sambal oelek",
-    "4 eetlepels ketjap manis",
-    "Sap van 1/2 citroen"
-  ],
-  "Zoete Champignons": [
-    "1 kg champignons",
-    "1 ui",
-    "2 tenen knoflook",
-    "1 eetlepel sambal oelek",
-    "5 g trassi",
-    "2 stukken laoswortel",
-    "2 Indonesische laurierbladeren",
-    "15 g Javaanse suiker",
-    "50 ml ketjap asin",
-    "100 g suiker",
-    "100 ml warm water"
-  ],
-  "Zoetzuur": [
-    "1 ui",
-    "1 komkommer",
-    "250 ml water",
-    "250 ml azijn",
-    "6 eetlepels suiker",
-    "2 steranijs"
-  ],
-  "Shoarma Kip": [
-    "4 kipfilets",
-    "Shoarma kruiden",
-    "500 gram yoghurt",
-    "Mayonaise",
-    "Dille",
-    "Peterselie",
-    "Citroen",
-    "Knoflook"
-  ],
-  "Oignons Monegasqueplus": [
-    "1 potje 125 gram rozijnen",
-    "1 potje uitjes",
-    "3/4 flesje hete tomatenketchup",
-    "2 laurierblaadjes",
-    "3 kruidnagels",
-    "1 glas sherry",
-    "2 eetlepels suiker",
-    "2 eetlepels azijn"
-  ]
-};
-
-for (const recipe of catalog.recipes) {
-  if (manualIngredients[recipe.title]) {
-    recipe.ingredients = manualIngredients[recipe.title];
-  }
-  if (recipe.title === "Hazenrug met cranberry-roomsaus") {
-    recipe.steps = [
-      "Wrijf de hazenrugfilets in met peper, zout en koekkruiden.",
-      "Verwarm de boter in een pan en bak de filets rondom bruin, ongeveer 8–9 minuten.",
-      "Neem de filets uit de pan en leg ze op een verwarmde schaal (of in een oven op 50 °C).",
-      "Voeg de bouillon en cranberrycompote aan de bakboter toe en breng al roerend aan de kook.",
-      "Voeg de crème fraîche toe, breng opnieuw aan de kook en laat 2 minuten koken. Breng de saus op smaak met peper en zout. Voeg eventueel een scheut rode wijn toe."
-    ];
-  }
-  if (recipe.title === "Sajoer Boontjes") {
-    recipe.steps = [
-      "Kook de sperziebonen ongeveer 10 minuten gaar en giet ze daarna af.",
-      "Hak de ui en knoflook fijn. Fruit ze met een beetje zonnebloemolie.",
-      "Voeg de ketjap, Laos, sambal en suiker toe. Meng alles goed.",
-      "Voeg de kokosmelk toe en laat de saus zachtjes koken.",
-      "Voeg de sperziebonen toe en laat ze nog ongeveer 5 minuten meekoken."
-    ];
-  }
-  if (recipe.title === "Shoarma Kip") {
-    recipe.pdfPage = 26;
-    const shoarmaText = pageMap.get(26) || "";
-    recipe.steps = numberedSteps(clean(shoarmaText));
-  }
-  if (recipe.title === "Gazpacho Snelle Variant") {
-    recipe.ingredients = [
-      "75 ml olijfolie",
-      "2 tenen knoflook",
-      "500 g tomaten (van goede kwaliteit)",
-      "3 eetlepels rodewijnazijn",
-      "1 rode ui",
-      "1 komkommer",
-      "Peper en zout",
-      "1 sneetje brood",
-      "1 geroosterde paprika (uit pot)",
-      "1/2 rode peper (naar smaak)",
-      "Croutons",
-      "Verse basilicum voor garnering"
-    ];
-    recipe.steps = [
-      "Snijd de tomaten en rode ui in grove stukken en doe ze in een blender.",
-      "Bewaar een kwart van de komkommer. Snijd de rest in stukken en voeg toe aan de blender.",
-      "Voeg olijfolie, knoflook, rodewijnazijn en rode peper toe.",
-      "Voeg de geroosterde paprika en het brood toe en mix opnieuw goed door.",
-      "Breng de gazpacho op smaak met peper en zout.",
-      "Is de gazpacho te dik? Voeg water toe. Is hij te dun? Voeg brood toe.",
-      "Schenk de gazpacho in glaasjes en zet minimaal 1 uur in de koelkast.",
-      "Snijd de overgebleven komkommer in kleine blokjes. Garneer de glaasjes met komkommer, croutons en basilicum."
-    ];
-  }
-  if (recipe.title === "Gazpacho watermeloen & tomaat") {
-    recipe.ingredients = [
-      "2 trostomaten",
-      "1/2 komkommer",
-      "1 kg watermeloen",
-      "1 limoen",
-      "15 g verse basilicum",
-      "2 eetlepels extra vierge olijfolie",
-      "6 ijsblokjes",
-      "Versgemalen peper en zout (naar smaak)"
-    ];
-    recipe.steps = [
-      "Snijd de tomaten en de halve komkommer in grove stukken.",
-      "Schil de watermeloen en snijd deze in grove stukken.",
-      "Pers de limoen uit. Haal de blaadjes van de basilicumtakjes en houd er een paar apart.",
-      "Doe de watermeloen, tomaten, limoensap, basilicum, olijfolie en ijsblokjes in de blender. Mix tot een gladde soep.",
-      "Breng op smaak met versgemalen peper en zout. Garneer met de achtergehouden basilicum."
-    ];
-  }
-}
-
-fs.writeFileSync("recipes.json", JSON.stringify(catalog, null, 2));
-
-const missingIngredients = catalog.recipes.filter(recipe => !recipe.ingredients?.length).length;
-const missingSteps = catalog.recipes.filter(recipe => !recipe.steps?.length).length;
-console.log(`Formatted ingredients and steps for ${catalog.recipes.length} recipes.`);
-console.log(`Missing ingredients: ${missingIngredients}; missing steps: ${missingSteps}.`);
+fs.writeFileSync(catalogPath, JSON.stringify(catalog, null, 2));
+console.log(`Updated ${updated} recipes from the shared document.`);
+if (missingStarts.length) console.warn(`No heading found in the document: ${missingStarts.join(", ")}`);
+if (missingSections.length) console.warn(`No document section found: ${missingSections.join(", ")}`);
+if (emptyIngredients.length) console.warn(`No ingredients found: ${emptyIngredients.join(", ")}`);

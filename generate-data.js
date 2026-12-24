@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const recipeMetadata = require("./recipe-metadata");
 
 const root = path.join(__dirname, "Foto");
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".avif", ".webp", ".heic", ".JPG", ".JPEG", ".PNG", ".WEBP", ".HEIC"]);
@@ -311,16 +312,17 @@ for (const [category, filenames] of Object.entries(wixSelection)) {
       ? matchingFile
       : path.join(categoryPath, matchingFile);
     let original = absoluteMatch.replace(__dirname + "/", "");
+    const sourcePath = path.relative(__dirname, absoluteMatch).split(path.sep).join("/");
     if (/\.heic$/i.test(absoluteMatch) || /\.avif$/i.test(absoluteMatch)) {
       const converted = path.join("assets", "converted", path.basename(absoluteMatch, path.extname(absoluteMatch)) + ".jpg");
       if (fs.existsSync(converted)) original = converted;
     }
     recipes.push({
       id: `${category}-${matchingFile}`.replace(/[^a-zA-Z0-9]/g, "-").toLowerCase(),
-      title: customRecipeData[sourceFilename]?.title || wixAsianAssets[sourceFilename]?.title || titleFromFilename(matchingFile),
+      title: recipeMetadata[sourceFilename]?.title || customRecipeData[sourceFilename]?.title || wixAsianAssets[sourceFilename]?.title || titleFromFilename(matchingFile),
       category,
       image: original,
-      source: matchingFile,
+      source: sourcePath,
       wixUrl: wixAsianAssets[sourceFilename]?.url,
       ...customRecipeData[sourceFilename]
     });
