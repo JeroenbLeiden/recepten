@@ -70,7 +70,9 @@ function isIngredientHeader(line) {
 }
 
 function isPreparationHeader(line) {
-  return /^(?:bereiding|bereiden)\b|^(?:deeg|amandelspijs)\s+bereiden\b|^oven schaal gereed maken\b|^kip braden\b/i.test(line.trim());
+  const text = line.trim();
+  return /^(?:bereiding|bereiden)\b|^(?:deeg|amandelspijs)\s+bereiden\b|^oven schaal gereed maken\b|^kip braden\b/i.test(text)
+    || /\b(?:voorbereiden|bereiden|maken|opbouwen|bouwen)\s*[\\/]?$/.test(text.toLowerCase());
 }
 
 function numberedStep(line) {

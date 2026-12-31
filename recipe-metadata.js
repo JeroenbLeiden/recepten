@@ -86,7 +86,15 @@ module.exports = {
   "Tarte Tatin 1.jpg": {
     title: "Tarte Tatin",
     documentTitle: "Tarte Tatin",
-    contentStopBefore: /^Aardbeien Bladerdeeg Taartje\b/i
+    contentStopBefore: /^Aardbeien Bladerdeeg Dessert\b/i
+  },
+  "Aardbei Bladerdeeg.JPG": {
+    title: "Aardbeien Bladerdeeg Dessert",
+    documentTitle: "Aardbeien Bladerdeeg Dessert"
+  },
+  "Tiramisu - Framboos.JPG": {
+    title: "Tiramisu Framboos",
+    documentTitle: "Tiramisu Framboos"
   },
   "Gegrilde kip ananas salade.png": { title: "Coronation Kip Salade", documentTitle: "Coronation Kip Salade" },
   "Jamie Broccoli.jpg": {

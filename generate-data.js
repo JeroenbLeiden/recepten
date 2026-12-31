@@ -59,7 +59,8 @@ const wixSelection = {
   "Nagerechten": [
     "ijstaart .jpg", "Crumble rood fruit.jpg", "Gegrilde-annanas-van-de-BBQ.jpg",
     "schuimomelet.jpg", "Lemoncurd - yoghurt.png", "IMG_6264.HEIC",
-    "kaiserscharn.jpg", "rose sorbetijs framboos.png", "Tarte Tatin 1.jpg"
+    "kaiserscharn.jpg", "rose sorbetijs framboos.png", "Tarte Tatin 1.jpg",
+    "Aardbei Bladerdeeg.JPG", "Tiramisu - Framboos.JPG"
   ],
   "Koek & Taart": [
     "Gevulde Speculaas.jpg", "Amaretti.png", "pasteisde nata.png",
