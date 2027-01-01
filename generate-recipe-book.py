@@ -21,6 +21,8 @@ from reportlab.platypus import (
     Table,
 )
 from reportlab.platypus.tableofcontents import TableOfContents
+from PIL import Image as PILImage
+from PIL import ImageOps
 
 
 ROOT = Path(__file__).resolve().parent
@@ -192,7 +194,11 @@ def image_flowable(recipe):
     image_path = ROOT / recipe.get("image", "")
     if not image_path.exists():
         return Spacer(1, 2 * mm)
-    image = Image(str(image_path))
+    normalized_path = Path("/tmp") / f"{Path(recipe['id']).stem}-print.jpg"
+    with PILImage.open(image_path) as source:
+        normalized = ImageOps.exif_transpose(source)
+        normalized.convert("RGB").save(normalized_path, "JPEG", quality=92)
+    image = Image(str(normalized_path))
     ratio = image.imageWidth / image.imageHeight
     width = 80 * mm
     height = width / ratio
@@ -213,18 +219,32 @@ def add_recipe(story, recipe, styles):
     story.append(Spacer(1, 4 * mm))
 
     story.append(Paragraph("Ingrediënten", styles["Section"]))
-    ingredient_data = []
+    ingredient_items = []
     groups = recipe.get("ingredientGroups") or [{
         "title": "",
         "ingredients": recipe.get("ingredients", []),
     }]
     for group in groups:
         if group.get("title"):
-            ingredient_data.append([Paragraph(safe(group["title"]), styles["Body"])])
+            ingredient_items.append(Paragraph(safe(group["title"]), styles["Body"]))
         for item in group.get("ingredients", []):
-            ingredient_data.append([Paragraph(safe(item), styles["Body"])])
-    if ingredient_data:
-        table = Table(ingredient_data, colWidths=[PAGE_WIDTH - 36 * mm], repeatRows=0)
+            ingredient_items.append(Paragraph(safe(item), styles["Body"]))
+    if ingredient_items:
+        if len(ingredient_items) <= 12:
+            ingredient_data = [[item] for item in ingredient_items]
+            column_widths = [PAGE_WIDTH - 36 * mm]
+        else:
+            split = (len(ingredient_items) + 1) // 2
+            left = ingredient_items[:split]
+            right = ingredient_items[split:]
+            rows = max(len(left), len(right))
+            ingredient_data = [
+                [left[index] if index < len(left) else "", right[index] if index < len(right) else ""]
+                for index in range(rows)
+            ]
+            column_width = (PAGE_WIDTH - 36 * mm) / 2
+            column_widths = [column_width, column_width]
+        table = Table(ingredient_data, colWidths=column_widths, repeatRows=0)
         table.setStyle([
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LINEBELOW", (0, 0), (-1, -1), 0.25, colors.HexColor("#dedbd1")),
