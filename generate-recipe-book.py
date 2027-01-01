@@ -69,12 +69,18 @@ class RecipeBook(BaseDocTemplate):
         self._heading_bookmarks = {}
 
     def afterFlowable(self, flowable):
-        if isinstance(flowable, Paragraph) and flowable.style.name == "RecipeTitle":
+        if isinstance(flowable, Paragraph) and flowable.style.name == "TOCCategory":
             text = flowable.getPlainText()
-            key = f"recipe-{self.seq.nextf('recipe')}"
+            key = f"category-{self.seq.nextf('category')}"
             self.canv.bookmarkPage(key)
             self.canv.addOutlineEntry(text, key, level=0, closed=False)
             self.notify("TOCEntry", (0, text, self.page, key))
+        elif isinstance(flowable, Table) and getattr(flowable, "_recipe_title", None):
+            text = flowable._recipe_title
+            key = f"recipe-{self.seq.nextf('recipe')}"
+            self.canv.bookmarkPage(key)
+            self.canv.addOutlineEntry(text, key, level=1, closed=False)
+            self.notify("TOCEntry", (1, text, self.page, key))
 
 
 def cover_page(canvas, doc):
@@ -151,9 +157,17 @@ def style():
         name="Body",
         fontName="Helvetica",
         fontSize=9.5,
-        leading=13,
+        leading=11,
         textColor=INK,
         spaceAfter=2 * mm,
+    ))
+    styles.add(ParagraphStyle(
+        name="Ingredient",
+        fontName="Helvetica",
+        fontSize=9,
+        leading=10,
+        textColor=INK,
+        spaceAfter=0,
     ))
     styles.add(ParagraphStyle(
         name="Step",
@@ -175,13 +189,30 @@ def style():
         spaceBefore=6 * mm,
     ))
     styles.add(ParagraphStyle(
-        name="TOCLevel",
-        fontName="Helvetica",
-        fontSize=9,
-        leading=12,
+        name="TOCCategory",
+        fontName=SERIF,
+        fontSize=15,
+        leading=18,
         textColor=INK,
-        leftIndent=0,
-        firstLineIndent=0,
+        spaceBefore=5 * mm,
+        spaceAfter=2 * mm,
+    ))
+    styles.add(ParagraphStyle(
+        name="TOCLevelCategory",
+        fontName=SERIF,
+        fontSize=11,
+        leading=14,
+        textColor=RUST,
+        spaceBefore=3 * mm,
+        spaceAfter=1 * mm,
+    ))
+    styles.add(ParagraphStyle(
+        name="TOCLevelRecipe",
+        fontName="Helvetica",
+        fontSize=8.5,
+        leading=11,
+        textColor=INK,
+        leftIndent=5 * mm,
     ))
     return styles
 
@@ -190,11 +221,10 @@ def safe(value):
     return escape(str(value or ""), quote=True)
 
 
-def image_flowable(recipe):
-    image_path = ROOT / recipe.get("image", "")
+def image_flowable(image_path):
     if not image_path.exists():
         return Spacer(1, 2 * mm)
-    normalized_path = Path("/tmp") / f"{Path(recipe['id']).stem}-print.jpg"
+    normalized_path = Path("/tmp") / f"{image_path.stem}-print.jpg"
     with PILImage.open(image_path) as source:
         normalized = ImageOps.exif_transpose(source)
         normalized.convert("RGB").save(normalized_path, "JPEG", quality=92)
@@ -210,12 +240,23 @@ def image_flowable(recipe):
     return image
 
 
-def add_recipe(story, recipe, styles):
+def add_recipe(story, recipe, styles, category_header=None):
     story.append(NextPageTemplate("content"))
     story.append(PageBreak())
-    story.append(Paragraph(safe(recipe["title"]), styles["RecipeTitle"]))
-    story.append(Paragraph(safe(recipe.get("category", "")), styles["Category"]))
-    story.append(image_flowable(recipe))
+    if category_header:
+        story.append(Paragraph(safe(category_header), styles["TOCCategory"]))
+    title = Paragraph(safe(recipe["title"]), styles["RecipeTitle"])
+    primary_image = ROOT / recipe.get("image", "")
+    header = Table([[title, image_flowable(primary_image)]], colWidths=[94 * mm, 80 * mm])
+    header.setStyle([
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+        ("TOPPADDING", (0, 0), (-1, -1), 0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+    ])
+    header._recipe_title = recipe["title"]
+    story.append(header)
     story.append(Spacer(1, 4 * mm))
 
     story.append(Paragraph("Ingrediënten", styles["Section"]))
@@ -226,11 +267,12 @@ def add_recipe(story, recipe, styles):
     }]
     for group in groups:
         if group.get("title"):
-            ingredient_items.append(Paragraph(safe(group["title"]), styles["Body"]))
+            ingredient_items.append(Paragraph(safe(group["title"]), styles["Ingredient"]))
         for item in group.get("ingredients", []):
-            ingredient_items.append(Paragraph(safe(item), styles["Body"]))
+            ingredient_items.append(Paragraph(safe(item), styles["Ingredient"]))
     if ingredient_items:
-        if len(ingredient_items) <= 12:
+        force_two_columns = recipe.get("title") == "Gado Gado"
+        if len(ingredient_items) <= 12 and not force_two_columns:
             ingredient_data = [[item] for item in ingredient_items]
             column_widths = [PAGE_WIDTH - 36 * mm]
         else:
@@ -250,8 +292,8 @@ def add_recipe(story, recipe, styles):
             ("LINEBELOW", (0, 0), (-1, -1), 0.25, colors.HexColor("#dedbd1")),
             ("LEFTPADDING", (0, 0), (-1, -1), 3 * mm),
             ("RIGHTPADDING", (0, 0), (-1, -1), 2 * mm),
-            ("TOPPADDING", (0, 0), (-1, -1), 2 * mm),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 2 * mm),
+            ("TOPPADDING", (0, 0), (-1, -1), 0.8 * mm),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 0.8 * mm),
         ])
         story.append(table)
 
@@ -271,6 +313,10 @@ def add_recipe(story, recipe, styles):
     if recipe.get("description"):
         story.append(Paragraph(safe(recipe["description"]), styles["Description"]))
 
+    for extra_image in recipe.get("images", []):
+        story.append(Spacer(1, 4 * mm))
+        story.append(image_flowable(ROOT / extra_image))
+
 
 def build():
     data = json.loads((ROOT / "recipes.json").read_text(encoding="utf-8"))
@@ -288,21 +334,25 @@ def build():
     )
 
     story = []
-    story.append(NextPageTemplate("cover"))
     story.append(Spacer(1, 170 * mm))
     story.append(Paragraph("J & G's Recepten", styles["CoverTitle"]))
     story.append(Paragraph(f"{len(recipes)} recepten", styles["Category"]))
+    story.append(NextPageTemplate("content"))
     story.append(PageBreak())
 
-    story.append(NextPageTemplate("content"))
     story.append(Paragraph("Inhoud", styles["TOCTitle"]))
     toc = TableOfContents()
-    toc.levelStyles = [styles["TOCLevel"]]
+    toc.levelStyles = [styles["TOCLevelCategory"], styles["TOCLevelRecipe"]]
     story.append(toc)
     story.append(PageBreak())
 
+    grouped_recipes = {}
     for recipe in sorted(recipes, key=lambda item: (item.get("category", ""), item.get("title", ""))):
-        add_recipe(story, recipe, styles)
+        grouped_recipes.setdefault(recipe.get("category", ""), []).append(recipe)
+
+    for category, category_recipes in grouped_recipes.items():
+        for index, recipe in enumerate(category_recipes):
+            add_recipe(story, recipe, styles, category if index == 0 else None)
 
     doc.multiBuild(story)
     print(f"Created {OUTPUT} with {len(recipes)} recipes.")
