@@ -40,7 +40,8 @@ const wixSelection = {
     "Tortilla taart.png", "Kippen Vleugels.jpg", "Pulled Beef Taco.png",
     "Kip Massale.jpg", "Chili con carna.jpg", "Tagliata di manza.jpg",
     "Parelhoen en Biet.jpg", "Wrap kip srirache de juiste.jpg",
-    "Zuurvlees.jpg", "Gevulde Bavette.png", "Piri-Piri-Sla.JPG"
+    "Zuurvlees.jpg", "Gevulde Bavette.png", "Piri-Piri-Sla.JPG",
+    "Jip Citroen Rudolph -.jpg"
   ],
   "Vis": [
     "zalm-gember-balsamicosaus-500.jpg", "Dorade zoutkort.jpg", "Boerenkool taart.HEIC",

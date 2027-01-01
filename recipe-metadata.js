@@ -139,6 +139,10 @@ module.exports = {
   "Ossobuco.png": { title: "Ossobuco", documentTitle: "Ossobuco" },
   "Parelhoen en Biet.jpg": { title: "Parelhoen met Biet en Vijgen", documentTitle: "Parelhoen met Biet en Vijgen" },
   "Piri-Piri-Sla.JPG": { title: "Kip Piri-Piri met Koolsla", documentTitle: "Kip Piri - Piri" },
+  "Jip Citroen Rudolph -.jpg": {
+    title: "Citroenkip",
+    documentTitle: "Citroen Kip (van Rudolph)"
+  },
   "Pulled Beef Taco.png": { title: "Pulled Beef Taco met Salsa", documentTitle: "Pulled beef Taco met Salsa Saus" },
   "Tagliata di manza.jpg": { title: "Tagliata di Manzo", documentTitle: "Tagliata di Manzo" },
   "Tortilla taart.png": { title: "Tortillataart met Gehakt en Groenten", documentTitle: "Tortilla Taart met gehakt en groenten" },
