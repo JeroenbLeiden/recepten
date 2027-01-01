@@ -1,7 +1,7 @@
 async function init() {
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
-  const response = await fetch("recipes.json");
+  const response = await fetch(`recipes.json?v=${Date.now()}`);
   const catalog = await response.json();
   const recipe = catalog.recipes.find(item => item.id === id);
 

@@ -21,7 +21,7 @@ const emptyState = document.querySelector("#emptyState");
 const dialog = document.querySelector("#recipeDialog");
 
 async function init() {
-  const response = await fetch("recipes.json");
+  const response = await fetch(`recipes.json?v=${Date.now()}`);
   const data = await response.json();
   state.recipes = data.recipes;
   state.categories = data.categories;
